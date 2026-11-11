@@ -1,46 +1,17 @@
-"""Build data.json: the app's headline stats vs. what Aether's own contracts actually did."""
+"""Build aether/data.json: the app's headline stats vs. what Aether's own contracts actually did.
+Run from repo root: python -m aether.dashboard_data"""
 import json
 import time
-import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
-from rpc import w3, A, sel
-from trace import rpc, transfers, CACHE
 
-API = "https://aether-indexer.onrender.com/v1/"
-ZERO = "0x0000000000000000000000000000000000000000"
-WHYPE = {"0xba876237b0f021a6c6d852d6c26e107997cc5e81", "0x0269031ace34a7821e9d9980d087c35ce7c19eef"}
-SWAP_SRC = "0x6131b5fae19ea4f9d964eac0408e4408b66337b5"  # contract paying native HYPE into treasury; assumed swap fee
-ROUTER = "0x8f10b468b06c6fd214b65f87778827f7d113f996"  # router the treasury sells non-HYPE fee tokens into
-V4_PMS = {"Uniswap": "0x73a3098520404f4ea174788bab5f0e04810e6460",
-          "ElysPump": "0x1f9b957071228a3190280e062cc62a3f66b6a13a"}
-T = A["Treasury"].lower()
-u = lambda b: int.from_bytes(b, "big")
+from aether.project import API, P, ROUTER, SWAP_SRC, V4_PMS, WHYPE
+
+A, w3, view, mints, transfers = P.A, P.w3, P.view, P.mints, P.transfers
 
 
 def api(path):
-    req = urllib.request.Request(API + path, headers={"User-Agent": "research-script"})
-    d = json.loads(urllib.request.urlopen(req, timeout=60).read())
-    (CACHE / f"app_{path}.json").write_text(json.dumps(d))
-    return d
-
-
-def view(addr, sig):
-    try:
-        return u(w3.eth.call({"to": w3.to_checksum_address(addr), "data": "0x" + sel(sig)}))
-    except Exception:
-        return None
-
-
-def mints(nft):
-    out, key = [], None
-    while True:
-        r = rpc("alchemy_getAssetTransfers", [{"fromAddress": ZERO, "contractAddresses": [nft], "category": ["erc721"],
-                                               "maxCount": "0x3e8", "withMetadata": True, **({"pageKey": key} if key else {})}])
-        out += r["transfers"]
-        key = r.get("pageKey")
-        if not key:
-            return out
+    return P.fetch_json(API + path, f"app_{path}")
 
 
 def is_hype(t):
@@ -83,8 +54,7 @@ other_tokens = len({t["rawContract"]["address"] for t in inn if not is_hype(t)})
 
 out = transfers(A["Treasury"], "fromAddress")
 to_staking = sum(t["value"] or 0 for t in out if t["to"].lower() == A["Staking"].lower())
-reserve = u(w3.eth.call({
-    "to": A["Treasury"], "data": "0x" + sel("buybackReserve(address)") + "ba876237b0f021a6c6d852d6c26e107997cc5e81".rjust(64, "0")})) / 1e18
+reserve = view(A["Treasury"], "buybackReserve(address)", "ba876237b0f021a6c6d852d6c26e107997cc5e81".rjust(64, "0")) / 1e18
 
 pos_fee = by_src["V3 positions"] + by_src["V4 positions"]
 data = {
@@ -112,5 +82,5 @@ data = {
         "first_inflow": inn[0]["metadata"]["blockTimestamp"],
     },
 }
-(CACHE.parent / "data.json").write_text(json.dumps(data, indent=1))
+(P.dir / "data.json").write_text(json.dumps(data, indent=1))
 print(json.dumps({k: v for k, v in data.items() if k != "top_pools_24h"}, indent=1))

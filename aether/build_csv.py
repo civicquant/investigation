@@ -1,12 +1,12 @@
-"""data.json -> CSVs uploaded to the dashboard."""
-import csv
+"""aether/data.json -> CSVs uploaded to the dashboard. Run from repo root: python -m aether.build_csv"""
 import json
 from pathlib import Path
+
+from common.chain import write_csv
 
 root = Path(__file__).parent
 d = json.loads((root / "data.json").read_text())
 out = root / "dashboard"
-out.mkdir(exist_ok=True)
 t, app, px = d["treasury"], d["app"], d["hype_usd"]
 src = t["hype_in_by_source"]
 take = sum(v for k, v in src.items() if k != "Token conversions")
@@ -15,10 +15,7 @@ open_ = sum(v["open"] for v in d["aether_nfts"].values())
 
 
 def write(name, rows):
-    with open(out / name, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    write_csv(out / name, rows)
 
 
 write("compare.csv", [
