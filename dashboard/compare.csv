@@ -1,0 +1,6 @@
+metric,app_elysium_wide,aether_only,aether_note
+Positions,181662,543,NFTs ever minted by ShapeManager + ShapeManagerV4 (138 still open)
+Fees generated (HYPE),7440.218,120.997,"LP fees collected through Aether positions, implied from the 5% fee the treasury received"
+Fees last 24h (HYPE),1091.071,44.293,"Same method, last 24 hours"
+Swap volume (HYPE),141313066,645.4,Implied from the 0.25% swap fee the treasury received
+Pools,144786,,Aether has no pools of its own; it deposits into other DEXes' pools

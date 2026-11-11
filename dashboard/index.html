@@ -1,0 +1,324 @@
+<meta name="dash-one-writer">
+<style>
+  .aa { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .aa-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .aa-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; max-width: 68ch; margin: var(--cds-gap-sm) 0 0; }
+  .aa-lede b, .aa-num { font-variant-numeric: tabular-nums; }
+  .aa-snap, .aa-cap { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .aa-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .aa-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .aa-tile--hl { border-color: var(--color-warn); }
+  .aa-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  .aa-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .aa-u { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .aa-pill { align-self: flex-start; font-size: var(--cds-font-size-caption); padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .aa-pill--wide { color: var(--color-warn); }
+  .aa-pill--own { color: var(--color-ok); }
+  .aa-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .aa-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .aa-proof { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 72ch; line-height: 1.5; }
+  .aa-proof code { font-size: .92em; }
+  .aa-chart { position: relative; min-height: 220px; width: 100%; }
+  .aa-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .aa-chart .domain, .aa-chart .tick line { stroke: var(--cds-chart-grid); }
+  .aa-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .aa-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .aa-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .aa-sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .aa-scroll { overflow-x: auto; }
+  .aa-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .aa-table th, .aa-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .aa-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .aa-table td.n, .aa-table th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .aa-table td.note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); min-width: 220px; }
+  .aa-table tr.total td { font-weight: var(--cds-font-weight-medium); }
+  .aa-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .aa-details ul { line-height: 1.5; max-width: 72ch; }
+  [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="aa">
+  <header id="top">
+    <h1 class="aa-title">Aether fees: Elysium-wide vs Aether-only</h1>
+    <p class="aa-lede">The app's "Total fees generated" of <b data-draw="appusd" data-source="app_fees_usd">—</b> counts LP fees across every pool on Elysium. Liquidity in Aether's own positions earned about <b data-draw="aethergross" data-source="compare" data-field="aether_only" data-where="metric=Fees generated (HYPE)">—</b> HYPE of it, and Aether's treasury has received <b data-draw="take" data-source="treasury" data-field="hype" data-where="item=Total HYPE fees received">—</b> HYPE in fees.</p>
+    <p class="aa-snap">On-chain snapshot at block <span data-draw="block" data-source="snapshot" data-field="block" data-row="0">—</span>, <span data-draw="gen" data-source="snapshot" data-field="generated_utc" data-row="0">—</span> UTC. HYPE at $<span data-draw="px" data-source="snapshot" data-field="hype_usd" data-row="0">—</span>.</p>
+  </header>
+
+  <section class="aa-tiles" id="tiles">
+    <article class="aa-tile aa-tile--hl" id="tile-app">
+      <span class="aa-k">Fees generated, app headline</span>
+      <span class="aa-v" data-draw="t_app" data-source="compare" data-field="app_elysium_wide" data-where="metric=Fees generated (HYPE)">—</span>
+      <span class="aa-u">HYPE, all pools on Elysium</span>
+      <span class="aa-pill aa-pill--wide">Elysium-wide</span>
+    </article>
+    <article class="aa-tile" id="tile-gross">
+      <span class="aa-k">Fees earned by Aether positions</span>
+      <span class="aa-v" data-draw="t_gross" data-source="compare" data-field="aether_only" data-where="metric=Fees generated (HYPE)">—</span>
+      <span class="aa-u">HYPE, implied from the 5% Aether fee</span>
+      <span class="aa-pill aa-pill--own">Aether only</span>
+    </article>
+    <article class="aa-tile" id="tile-share">
+      <span class="aa-k">Aether's share of the headline</span>
+      <span class="aa-v" data-draw="t_share" data-source="shares" data-field="share_pct" data-where="metric=Fees generated (HYPE)">—</span>
+      <span class="aa-u">percent of fees generated</span>
+      <span class="aa-pill aa-pill--own">Aether only</span>
+    </article>
+    <article class="aa-tile" id="tile-take">
+      <span class="aa-k">Fees received by Aether treasury</span>
+      <span class="aa-v" data-draw="t_take" data-source="treasury" data-field="hype" data-where="item=Total HYPE fees received">—</span>
+      <span class="aa-u">HYPE, since it deployed on Nov 7</span>
+      <span class="aa-pill aa-pill--own">Aether only</span>
+    </article>
+  </section>
+
+  <section class="aa-sec" id="proof">
+    <h2>Why the headline is Elysium-wide</h2>
+    <ul class="aa-proof">
+      <li>The Pools page captions the four tiles "Elysium-wide totals, updated as new blocks arrive."</li>
+      <li>In the app's own code the tiles sit in a section labelled <code>Elysium totals</code>. The fees tile is <code>feesHype.total × HYPE price</code>, read from the indexer's <code>/v1/stats</code> feed.</li>
+      <li>That same feed counts <b class="aa-num" data-draw="pools" data-source="compare" data-field="app_elysium_wide" data-where="metric=Pools">—</b> pools and <b class="aa-num" data-draw="positions_app" data-source="compare" data-field="app_elysium_wide" data-where="metric=Positions">—</b> positions. Aether's two position contracts have minted <b class="aa-num" data-draw="positions_own" data-source="compare" data-field="aether_only" data-where="metric=Positions">—</b> position NFTs in total.</li>
+      <li>Aether's docs say the app reads every pool, swap and position on Elysium. Aether itself owns no pools; it deposits into pools run by Uniswap, ElysPump, Kleos and other DEXes.</li>
+    </ul>
+  </section>
+
+  <section class="aa-sec" id="compare">
+    <h2>Headline vs Aether-only, metric by metric</h2>
+    <div class="aa-legend" id="compare-legend">
+      <span><i class="aa-sw" data-draw="sw0"></i>App headline (Elysium-wide)</span>
+      <span><i class="aa-sw" data-draw="sw1"></i>Aether's own contracts</span>
+    </div>
+    <div class="aa-chart" data-draw="dots" data-source="compare" id="compare-chart">—</div>
+    <p class="aa-cap">Log scale: each gridline is ten times the one before.</p>
+    <div class="aa-scroll">
+      <table class="aa-table" data-source="compare" data-row-key="metric" id="compare-table">
+        <thead><tr>
+          <th data-field="metric">Metric</th>
+          <th class="n" data-field="app_elysium_wide">App headline</th>
+          <th class="n" data-field="aether_only">Aether only</th>
+          <th class="n" data-source="shares" data-field="share_pct">Aether share</th>
+          <th data-field="aether_note">How the Aether figure is measured</th>
+        </tr></thead>
+        <tbody data-draw="compare_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="aa-sec" id="treasury">
+    <h2>What reached the treasury, in HYPE</h2>
+    <div class="aa-scroll">
+      <table class="aa-table" data-source="treasury" data-row-key="item" id="treasury-table">
+        <thead><tr><th data-field="item">Flow</th><th class="n" data-field="hype">HYPE</th></tr></thead>
+        <tbody data-draw="treasury_rows"></tbody>
+      </table>
+    </div>
+    <p class="aa-cap">Fees paid in other tokens (<span data-draw="ntok" data-source="snapshot" data-field="non_hype_tokens_in_treasury" data-row="0">—</span> tokens, such as KNTQ, BOXA, MONTRA and AETHER) sit in the treasury unswapped and are left out here. The docs say they should be swapped to HYPE before the split.</p>
+    <div class="aa-legend" id="daily-legend">
+      <span><i class="aa-sw" data-draw="dsw0"></i>V3 positions</span>
+      <span><i class="aa-sw" data-draw="dsw1"></i>V4 positions</span>
+      <span><i class="aa-sw" data-draw="dsw2"></i>Swaps</span>
+    </div>
+    <div class="aa-chart" data-draw="daily" data-source="treasury_daily" id="daily-chart">—</div>
+    <p class="aa-cap">HYPE fees into the treasury per day (UTC).</p>
+  </section>
+
+  <section class="aa-sec" id="pools">
+    <h2>A single pool out-earns Aether's lifetime in a day</h2>
+    <p class="aa-lede">The top pool on Elysium, <span data-draw="toppair" data-source="top_pools" data-field="pair" data-row="0">—</span>, earned <b data-draw="topfees" data-source="top_pools" data-field="fees_hype" data-row="0">—</b> HYPE for its LPs in the last 24 hours. Every pool like this feeds the app's headline.</p>
+    <div class="aa-scroll">
+      <table class="aa-table" data-source="top_pools" data-row-key="pair,venue,fee_tier" id="pools-table">
+        <thead><tr>
+          <th data-field="pair">Pool</th><th data-field="venue">DEX</th><th data-field="v">Type</th>
+          <th class="n" data-field="fee_tier">Fee tier %</th><th class="n" data-field="vol_usd">Volume 24h ($)</th>
+          <th class="n" data-field="fees_usd">LP fees 24h ($)</th><th class="n" data-field="fees_hype">LP fees 24h (HYPE)</th>
+        </tr></thead>
+        <tbody data-draw="pool_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="aa-details" id="method">
+    <summary>Method and caveats</summary>
+    <ul>
+      <li>Headline figures come from the app's public indexer feed, read at the snapshot time. On-chain figures come from Elysium transfers into and out of the Aether treasury.</li>
+      <li>Fees earned by Aether positions are the 5% fee the treasury received, divided by 0.05. Fees still sitting uncollected in open positions are not counted, because Aether only takes its cut on collect, remove or close.</li>
+      <li>Swap volume is the swap fee received divided by 0.0025. The contract paying it in is assumed to be Aether's swap router; this is not confirmed.</li>
+      <li>Only HYPE and wrapped HYPE are counted. Other tokens in the treasury are unpriced, and several are look-alike or spam tokens.</li>
+      <li>Position contracts went live on Nov 5. The treasury contract was deployed on Nov 7, so fees from Nov 5 to 7 are not in these numbers.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  const num = (v) => +v;
+  const fmt = (v) => {
+    const a = Math.abs(v);
+    if (Number.isInteger(v)) return d3.format(',')(v);
+    if (a >= 1000) return d3.format(',.0f')(v);
+    if (a >= 10) return d3.format(',.1f')(v);
+    if (a >= 0.01) return d3.format(',.3~f')(v);
+    return v === 0 ? '0' : d3.format('.2~g')(v);
+  };
+  const pct = (v) => (v < 0.01 ? d3.format('.2~g')(v) : d3.format('.3~f')(v)) + '%';
+  const rowOf = (s, where) => !where ? s.data[0] : s.data.find((r) => r[where[0]] === where[1]);
+  const cell = (name, id, where, field, f = fmt) => dash.draw(name, (el) => {
+    const s = dash.data(id);
+    const r = s.status === 'ok' ? rowOf(s, where) : null;
+    el.textContent = r && r[field] !== '' && r[field] != null ? f(r[field]) : '—';
+  });
+
+  dash.calc('app_fees_usd', {
+    inputs: ['compare', 'snapshot'],
+    title: 'App headline fees in dollars',
+    description: 'Elysium-wide fees in HYPE times the HYPE price at the snapshot.',
+    fn: (compare, snapshot) => {
+      const r = compare.find((x) => x.metric === 'Fees generated (HYPE)');
+      return r && snapshot[0] ? +r.app_elysium_wide * +snapshot[0].hype_usd : null;
+    },
+  });
+  dash.calc('shares', {
+    inputs: ['compare'],
+    title: "Aether's share of each headline",
+    description: 'Aether-only value divided by the app headline, in percent.',
+    fn: (compare) => compare.filter((r) => r.aether_only !== '' && r.aether_only != null)
+      .map((r) => ({metric: r.metric, share_pct: +r.aether_only / +r.app_elysium_wide * 100})),
+  });
+
+  dash.draw('appusd', (el) => {
+    const s = dash.data('app_fees_usd');
+    el.textContent = s.status === 'ok' && s.data != null ? '$' + d3.format(',.0f')(s.data) : '—';
+  });
+  const F = 'Fees generated (HYPE)';
+  cell('aethergross', 'compare', ['metric', F], 'aether_only');
+  cell('take', 'treasury', ['item', 'Total HYPE fees received'], 'hype');
+  cell('block', 'snapshot', null, 'block', (v) => d3.format(',')(+v));
+  cell('gen', 'snapshot', null, 'generated_utc', (v) => String(v).replace('T', ' ').slice(0, 16));
+  cell('px', 'snapshot', null, 'hype_usd', (v) => d3.format('.2f')(+v));
+  cell('t_app', 'compare', ['metric', F], 'app_elysium_wide');
+  cell('t_gross', 'compare', ['metric', F], 'aether_only');
+  cell('t_share', 'shares', ['metric', F], 'share_pct', (v) => d3.format('.2f')(v) + '%');
+  cell('t_take', 'treasury', ['item', 'Total HYPE fees received'], 'hype');
+  cell('pools', 'compare', ['metric', 'Pools'], 'app_elysium_wide');
+  cell('positions_app', 'compare', ['metric', 'Positions'], 'app_elysium_wide');
+  cell('positions_own', 'compare', ['metric', 'Positions'], 'aether_only');
+  cell('ntok', 'snapshot', null, 'non_hype_tokens_in_treasury');
+  cell('toppair', 'top_pools', null, 'pair', (v) => v);
+  cell('topfees', 'top_pools', null, 'fees_hype');
+  ['sw0', 'sw1'].forEach((n, i) => dash.draw(n, (el) => { el.style.background = dash.colors[i]; }));
+  ['dsw0', 'dsw1', 'dsw2'].forEach((n, i) => dash.draw(n, (el) => { el.style.background = dash.colors[i]; }));
+
+  dash.draw('compare_rows', (tb) => {
+    const s = dash.data('compare'), sh = dash.data('shares');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    const share = new Map(sh.status === 'ok' ? sh.data.map((r) => [r.metric, r.share_pct]) : []);
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      const add = (t, c) => { const td = tr.insertCell(); td.textContent = t; if (c) td.className = c; };
+      add(r.metric);
+      add(fmt(+r.app_elysium_wide), 'n');
+      add(r.aether_only == null || r.aether_only === '' ? '—' : fmt(+r.aether_only), 'n');
+      add(share.has(r.metric) ? pct(share.get(r.metric)) : '—', 'n');
+      add(r.aether_note, 'note');
+    }
+  });
+
+  dash.draw('treasury_rows', (tb) => {
+    const s = dash.data('treasury');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      if (r.kind === 'total') tr.className = 'total';
+      tr.insertCell().textContent = r.item;
+      const td = tr.insertCell(); td.className = 'n'; td.textContent = fmt(+r.hype);
+    }
+  });
+
+  dash.draw('pool_rows', (tb) => {
+    const s = dash.data('top_pools');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      [[r.pair], [r.venue], [r.v], [r.fee_tier, 'n'], [d3.format(',.0f')(+r.vol_usd), 'n'],
+       [d3.format(',.0f')(+r.fees_usd), 'n'], [fmt(+r.fees_hype), 'n']].forEach(([t, c]) => {
+        const td = tr.insertCell(); td.textContent = t; if (c) td.className = c;
+      });
+    }
+  });
+
+  function tipIn(el) {
+    const tip = document.createElement('div');
+    tip.className = 'aa-tip'; tip.hidden = true; el.appendChild(tip);
+    return (html, x, y) => {
+      if (html == null) { tip.hidden = true; return; }
+      tip.replaceChildren(...html.map((line, i) => { const d = document.createElement('div'); d.textContent = line; if (i === 0) d.style.fontWeight = '600'; return d; }));
+      tip.hidden = false;
+      const w = el.clientWidth, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + 'px';
+      tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + 'px';
+    };
+  }
+
+  dash.draw('dots', (el) => {
+    const s = dash.data('compare');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Failed to load' : '—'; return; }
+    const rows = s.data.filter((r) => r.aether_only != null && r.aether_only !== '' && +r.aether_only > 0);
+    const W = el.clientWidth || 600, rowH = 52, top = 8, bottom = 28;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', top + bottom + rows.length * rowH)
+      .attr('role', 'img').attr('aria-label', 'Dot chart on a log scale comparing the app headline with Aether-only figures for each metric');
+    const probe = svg.append('text').text('Swap volume (HYPE)');
+    const labelW = Math.min(W * 0.4, probe.node().getComputedTextLength() + 12); probe.remove();
+    const vals = rows.flatMap((r) => [+r.aether_only, +r.app_elysium_wide]);
+    const x = d3.scaleLog().domain([10 ** Math.floor(Math.log10(d3.min(vals))), 10 ** Math.ceil(Math.log10(d3.max(vals)))]).range([labelW, W - 16]);
+    const H = top + rows.length * rowH;
+    const ticks = x.ticks().filter((t) => Number.isInteger(Math.log10(t)));
+    const step = Math.ceil(ticks.length / Math.max(2, Math.floor((W - labelW) / 60)));
+    svg.append('g').attr('transform', `translate(0,${H})`)
+      .call(d3.axisBottom(x).tickValues(ticks.filter((_, i) => i % step === 0)).tickFormat(d3.format('~s')).tickSizeOuter(0));
+    svg.append('g').selectAll('line').data(ticks).join('line')
+      .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top).attr('y2', H).style('stroke', 'var(--cds-chart-grid)');
+    const tip = tipIn(el);
+    rows.forEach((r, i) => {
+      const y = top + i * rowH + rowH / 2, a = +r.aether_only, b = +r.app_elysium_wide;
+      const g = svg.append('g');
+      g.append('text').attr('x', 0).attr('y', y).attr('dy', '0.35em').text(r.metric).style('fill', 'var(--color-fg)');
+      g.append('line').attr('x1', x(a)).attr('x2', x(b)).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 2);
+      [[a, 1], [b, 0]].forEach(([v, c]) => g.append('circle').attr('cx', x(v)).attr('cy', y).attr('r', 6).style('fill', dash.colors[c]));
+      g.append('text').attr('x', x(a)).attr('y', y - 12).attr('text-anchor', 'middle').text(fmt(a));
+      g.append('text').attr('x', x(b)).attr('y', y - 12).attr('text-anchor', x(b) > W - 40 ? 'end' : 'middle').text(fmt(b));
+      g.append('rect').attr('x', labelW).attr('y', y - rowH / 2).attr('width', W - labelW).attr('height', rowH).style('fill', 'transparent')
+        .on('pointermove', (e) => { const [px] = d3.pointer(e, el); tip([r.metric, 'App headline: ' + fmt(b), 'Aether only: ' + fmt(a), 'Aether share: ' + pct(a / b * 100)], px, y - 8); })
+        .on('pointerleave', () => tip(null));
+    });
+  });
+
+  dash.draw('daily', (el) => {
+    const s = dash.data('treasury_daily');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Failed to load' : '—'; return; }
+    const keys = ['v3_positions', 'v4_positions', 'swaps'], names = ['V3 positions', 'V4 positions', 'Swaps'];
+    const rows = s.data.map((r) => ({day: r.day, ...Object.fromEntries(keys.map((k) => [k, +r[k]]))}));
+    const W = el.clientWidth || 600, H = 220, m = {t: 18, b: 26, r: 8};
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => d3.sum(keys, (k) => r[k])) * 1.1]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Stacked bars of HYPE fees into the Aether treasury per day, by source');
+    const ya = svg.append('g').call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~g')));
+    const ml = ya.node().getBBox().width + 8; ya.attr('transform', `translate(${ml},0)`);
+    const x = d3.scaleBand().domain(rows.map((r) => r.day)).range([ml, W - m.r]).padding(0.35);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((d) => d3.utcFormat('%b %-d')(new Date(d + 'T00:00:00Z'))).tickSizeOuter(0));
+    const tip = tipIn(el);
+    const stack = d3.stack().keys(keys)(rows);
+    stack.forEach((layer, i) => svg.append('g').selectAll('rect').data(layer).join('rect')
+      .attr('x', (d) => x(d.data.day)).attr('width', x.bandwidth())
+      .attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1]))).style('fill', dash.colors[i]));
+    rows.forEach((r) => {
+      const tot = d3.sum(keys, (k) => r[k]);
+      svg.append('text').attr('x', x(r.day) + x.bandwidth() / 2).attr('y', y(tot) - 4).attr('text-anchor', 'middle').text(fmt(tot));
+      svg.append('rect').attr('x', x(r.day)).attr('y', m.t).attr('width', x.bandwidth()).attr('height', H - m.b - m.t).style('fill', 'transparent')
+        .on('pointermove', (e) => { const [px, py] = d3.pointer(e, el); tip([d3.utcFormat('%b %-d')(new Date(r.day + 'T00:00:00Z')), ...keys.map((k, i) => names[i] + ': ' + fmt(r[k])), 'Total: ' + fmt(tot)], px, py); })
+        .on('pointerleave', () => tip(null));
+    });
+  });
+</script>

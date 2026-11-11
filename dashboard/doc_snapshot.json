@@ -1,0 +1,1 @@
+{"title": "Snapshot details", "description": "Block, time and HYPE price when the data was read.", "source": {"kind": "file", "url": "/_blob/bdf99f6b3f11b1cbefd57db9eee057b1", "name": "snapshot.csv", "format": "csv"}, "updated": {"at": "2026-11-10T11:03:24Z", "by": "Claude"}, "fixed": true, "edit": {"via": "claude", "at": "2026-11-10T11:03:24Z"}}

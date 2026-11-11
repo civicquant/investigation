@@ -1,0 +1,1 @@
+{"title": "Treasury HYPE fees per day", "description": "HYPE fees into the Aether treasury per UTC day, by source.", "source": {"kind": "file", "url": "/_blob/6265f25894519347661d1277b97b6bb3", "name": "treasury_daily.csv", "format": "csv"}, "updated": {"at": "2026-11-10T11:03:24Z", "by": "Claude"}, "fixed": true, "edit": {"via": "claude", "at": "2026-11-10T11:03:24Z"}}
