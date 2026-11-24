@@ -9,4 +9,4 @@ One folder per project; shared code in `common/chain.py`. Run everything from th
 
 New project: copy `vex/project.py`, fill addresses, run `probe.py` then `trace.py`.
 
-Projects: [aether](aether/README.md), [vex](vex/README.md)
+Projects: [aether](aether/README.md), [orbio](orbio/README.md), [priors](priors/README.md), [tesera](tesera/README.md), [vex](vex/README.md)

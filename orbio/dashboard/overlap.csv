@@ -1,0 +1,15 @@
+roles,wallets,book_bought,dex_volume,activated
+DEX trader,4737,0.0,2050741.22,0.0
+activator,213,0.0,0.0,12713.12
+DEX trader + activator,206,0.0,103063.01,25680.22
+book seller,99,0.0,0.0,0.0
+book seller + DEX trader,73,0.0,355780.95,0.0
+book buyer + DEX trader,42,310427.05,317033.36,0.0
+book buyer + activator,37,4696.06,0.0,3763.59
+book seller + DEX trader + activator,36,0.0,102702.81,9063.04
+book buyer,14,1154.49,0.0,0.0
+book seller + activator,13,0.0,0.0,2588.18
+book buyer + DEX trader + activator,12,27858.94,3645.54,9576.76
+book buyer + book seller + DEX trader + activator,2,11099.56,14748.91,1665.43
+book buyer + book seller + activator,1,10.0,0.0,41534.49
+book buyer + book seller + DEX trader,1,489.83,21.22,0.0

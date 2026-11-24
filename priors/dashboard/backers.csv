@@ -1,0 +1,15 @@
+backer_id,named_as,loans,pct_of_loans,agents,principal_usd,fees_usd,backer_fees_usd,repaid_qualifying,defaults
+6191,not named in deployments,26440,47.13,57,191243.94,254.45,63.61,0,0
+490,not named in deployments,21549,38.41,51,156559.88,208.8,52.2,0,0
+6234,SeatVaultV3,4831,8.61,10,24155.0,32.18,8.04,0,0
+8646,not named in deployments,1197,2.13,231,8389.63,26.14,6.53,179,1
+472,not named in deployments,491,0.88,1,3614.26,4.83,1.21,0,0
+471,not named in deployments,491,0.88,1,3594.05,4.82,1.2,0,0
+470,not named in deployments,489,0.87,1,3612.61,4.82,1.21,0,0
+6228,TreasurySponsorV4,337,0.6,106,1685.0,6.15,1.54,108,19
+8793,TreasurySponsorV5,240,0.43,55,1420.0,3.8,0.95,8,1
+6229,SeatVaultV2,19,0.03,1,95.0,0.13,0.03,0,0
+6424,StockVault,11,0.02,5,71.88,0.42,0.11,6,0
+20423,not named in deployments,6,0.01,6,225.0,0.76,0.19,5,0
+473,not named in deployments,2,0.0,1,13.5,0.02,0.0,0,0
+8762,SeatVaultV5,2,0.0,2,55.0,0.18,0.05,2,0

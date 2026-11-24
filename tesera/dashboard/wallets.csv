@@ -1,0 +1,9 @@
+role,chain,address,status,evidence,native,usdc,last_inflow_utc,nonce
+Relay fee recipient (relayer),elysium,0x7c165C623979975FAf5638EeebAB96Eee2d7ea00,confirmed,Gateway /elysium/private/pools names it the relayer; private.js sets it as feeRecipient on relayed withdrawals,0.08,0.0,2026-11-09T14:08:11.000Z,0
+0xbow Entrypoint (deposit vetting fee),elysium,0x19b7f5f5e70DCcf3DdD5846d6307c3aE7d256DF0,confirmed,Gateway names it; proxy whose OWNER_ROLE is the Tesera ops wallet. Vetting fee is not on the buybacks page's fee list,0.0,0.0,,1
+Privacy pool HYPE,elysium,0x3b0Ba064F6C1f9A94495fd2F33F4C28D398df703,confirmed,Gateway pools endpoint,0.0,0.0,,1
+Privacy pool USDC,elysium,0x4Da1A871Be655b74656574a17C99b9cdd4A92E5a,confirmed,Gateway pools endpoint,0.0,0.0,,1
+Tesera ops wallet,elysium,0xc5b0bd25a34144da3c35e2f64de809f4fb497327,confirmed,hasRole(OWNER_ROLE) and hasRole(ASP_POSTMAN) on the Entrypoint return true,0.07842,0.0,2026-11-09T14:07:45.000Z,10
+Gas funder (likely Tesera deployer),elysium,0x226f8340fa7f6012ab184e54fe7fe4325bc9711c,inferred,Sent the first 0.08 HYPE to both the relayer and the ops wallet on 2026-11-09,0.071581,0.0,2026-11-12T12:53:14.000Z,6
+Bridge fee split A (likely Enso),base,0x69afa05352b3797b8d08ce3b5edf27eb0585d560,inferred,Fee transfer in an oxley bridge built by Tesera; 2-of-4 Safe collecting fees through Enso routers since 2025,1.029315,3057.347845,2026-11-17T20:51:04.000Z,1
+Bridge fee split B (likely oxley),base,0x8255e73a05ceb0db043ec6b54a371f8e22b75fc2,inferred,Other fee transfer in the same bridge; first inflow 2026-11-10; owner not confirmed,0.000307,0.006018,2026-11-11T09:35:39.000Z,0

@@ -1,0 +1,175 @@
+<meta name="dash-one-writer">
+<style>
+  .tz { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .tz-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .tz-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; max-width: 68ch; margin: var(--cds-gap-sm) 0 0; }
+  .tz-lede b { font-variant-numeric: tabular-nums; }
+  .tz-snap, .tz-cap { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .tz-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .tz-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .tz-tile--hl { border-color: var(--color-warn); }
+  .tz-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  .tz-v { font-family: var(--font-anthropic-serif); font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; }
+  .tz-v--sm { font-size: 1.15rem; font-family: var(--font-anthropic-sans); }
+  .tz-u { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .tz-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .tz-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .tz-scroll { overflow-x: auto; }
+  .tz-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .tz-table th, .tz-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .tz-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .tz-table td.n, .tz-table th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tz-table td.note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); min-width: 220px; }
+  .tz-table td.addr { font-family: var(--font-mono, monospace); font-size: var(--cds-font-size-caption); word-break: break-all; min-width: 140px; }
+  .tz-pill { display: inline-block; font-size: var(--cds-font-size-caption); padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .tz-pill--ok { color: var(--color-ok); }
+  .tz-pill--warn { color: var(--color-warn); }
+  .tz-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .tz-details ul { line-height: 1.5; max-width: 72ch; }
+  [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="tz">
+  <header id="top">
+    <h1 class="tz-title">Tesera's 30% KNTQ buyback: is anything flowing?</h1>
+    <p class="tz-lede">Tesera has committed 30% of its gross fees to weekly KNTQ buybacks since 9 November 2026. On chain so far, fees eligible for buybacks come to <b data-draw="eligible" data-source="snapshot" data-field="eligible_fees_usd" data-row="0">—</b> dollars. The buyback wallet is <b data-draw="wallet" data-source="snapshot" data-field="buyback_wallet" data-row="0">—</b>, and <b data-draw="bought" data-source="snapshot" data-field="kntq_bought" data-row="0">—</b> KNTQ has been bought.</p>
+    <p class="tz-snap">Snapshot at Elysium block <span data-draw="block" data-source="snapshot" data-field="block" data-row="0">—</span>, <span data-draw="gen" data-source="snapshot" data-field="generated_utc" data-row="0">—</span> UTC. HYPE $<span data-draw="hype" data-source="snapshot" data-field="hype_usd" data-row="0">—</span>, KNTQ $<span data-draw="kntq" data-source="snapshot" data-field="kntq_usd" data-row="0">—</span>.</p>
+  </header>
+
+  <section class="tz-tiles" id="tiles">
+    <article class="tz-tile" id="tile-fees">
+      <span class="tz-k">Eligible Tesera fees to date</span>
+      <span class="tz-v" data-draw="t_fees" data-source="snapshot" data-field="eligible_fees_usd" data-row="0">—</span>
+      <span class="tz-u">USD, relay fees received on chain</span>
+    </article>
+    <article class="tz-tile" id="tile-owed">
+      <span class="tz-k">Owed to buybacks (30%)</span>
+      <span class="tz-v" data-draw="t_owed" data-source="snapshot" data-field="owed_to_buyback_usd" data-row="0">—</span>
+      <span class="tz-u">USD</span>
+    </article>
+    <article class="tz-tile" id="tile-bought">
+      <span class="tz-k">KNTQ bought back</span>
+      <span class="tz-v" data-draw="t_bought" data-source="snapshot" data-field="kntq_bought" data-row="0">—</span>
+      <span class="tz-u">KNTQ into the buyback wallet</span>
+    </article>
+    <article class="tz-tile tz-tile--hl" id="tile-wallet">
+      <span class="tz-k">Buyback wallet</span>
+      <span class="tz-v tz-v--sm" data-draw="t_wallet" data-source="snapshot" data-field="buyback_wallet" data-row="0">—</span>
+      <span class="tz-u">Promised "before the first buyback"</span>
+    </article>
+  </section>
+
+  <section class="tz-sec" id="streams">
+    <h2>Where Tesera's fees should come from</h2>
+    <div class="tz-scroll">
+      <table class="tz-table" data-source="streams" data-row-key="stream" id="streams-table">
+        <thead><tr>
+          <th data-field="stream">Fee stream</th><th data-field="live">Live</th><th data-field="tesera_fee">Tesera's fee</th>
+          <th class="n" data-field="fees_to_date_usd">Fees to date ($)</th><th data-field="activity">Activity</th><th data-field="evidence">How it's checked</th>
+        </tr></thead>
+        <tbody data-draw="stream_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tz-sec" id="weekly">
+    <h2>Week by week since buybacks started</h2>
+    <div class="tz-scroll">
+      <table class="tz-table" data-source="weekly" data-row-key="week_start" id="weekly-table">
+        <thead><tr>
+          <th data-field="week_start">Week starting</th><th class="n" data-field="relay_fees_usd">Eligible fees ($)</th>
+          <th class="n" data-field="owed_to_buyback_usd">Owed, 30% ($)</th><th class="n" data-field="kntq_bought">KNTQ bought</th>
+          <th class="n" data-field="kntq_bought_usd">KNTQ bought ($)</th>
+        </tr></thead>
+        <tbody data-draw="weekly_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tz-sec" id="wallets">
+    <h2>Wallets tracked, and how sure we are</h2>
+    <p class="tz-cap">Confirmed means Tesera's own gateway data or an on-chain role says what the wallet is. Inferred means it is read from fund flows only.</p>
+    <div class="tz-scroll">
+      <table class="tz-table" data-source="wallets" data-row-key="address" id="wallets-table">
+        <thead><tr>
+          <th data-field="role">Role</th><th data-field="status">Status</th><th data-field="chain">Chain</th><th data-field="address">Address</th>
+          <th class="n" data-field="native">Native</th><th class="n" data-field="usdc">USDC</th><th data-field="last_inflow_utc">Last inflow</th>
+          <th data-field="evidence">Evidence</th>
+        </tr></thead>
+        <tbody data-draw="wallet_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tz-sec" id="checks">
+    <h2>Refresh checks and alerts</h2>
+    <div class="tz-scroll">
+      <table class="tz-table" data-source="checks" data-row-key="check" id="checks-table">
+        <thead><tr><th data-field="check">Check</th><th data-field="ok">Result</th><th data-field="detail">Detail</th></tr></thead>
+        <tbody data-draw="check_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="tz-details" id="method">
+    <summary>Method and caveats</summary>
+    <ul>
+      <li>The fee list comes from teseralab.com/docs#/buybacks: relay fees on private withdrawals, fees on swaps, bridges and partner products, Hyperliquid builder fees once added, and any later paid feature. Elysium gas is excluded.</li>
+      <li>Relay fees are inflows to the relayer from the two 0xbow privacy pools. The gateway names the relayer as the fee recipient at 100 bps.</li>
+      <li>Swap and bridge fees are checked each refresh by asking the gateway for a quote and preparing a 10 USDC bridge from Base, which is never signed. Its fee transfers go to two wallets, neither of them Tesera's. A new recipient raises an alert.</li>
+      <li>Fees Tesera earns off chain, or in wallets it hasn't disclosed, can't be seen here. Until the buyback wallet is published, KNTQ purchases can't be counted.</li>
+      <li>Prices are oxley quotes through the Tesera gateway at the snapshot.</li>
+    </ul>
+  </details>
+</div>
+<script>
+  const fmt = (v) => {
+    v = +v; const a = Math.abs(v);
+    if (v === 0) return '0';
+    if (a >= 1000) return d3.format(',.0f')(v);
+    if (a >= 1) return d3.format(',.2f')(v);
+    return d3.format('.3~g')(v);
+  };
+  const cell = (name, id, field, f = fmt) => dash.draw(name, (el) => {
+    const s = dash.data(id), r = s.status === 'ok' ? s.data[0] : null;
+    el.textContent = r && r[field] != null && r[field] !== '' ? f(r[field]) : '—';
+  });
+  const txt = (v) => String(v);
+  cell('eligible', 'snapshot', 'eligible_fees_usd');
+  cell('wallet', 'snapshot', 'buyback_wallet', txt);
+  cell('bought', 'snapshot', 'kntq_bought');
+  cell('block', 'snapshot', 'block', (v) => d3.format(',')(+v));
+  cell('gen', 'snapshot', 'generated_utc', (v) => String(v).replace('T', ' ').slice(0, 16));
+  cell('hype', 'snapshot', 'hype_usd', (v) => d3.format('.2f')(+v));
+  cell('kntq', 'snapshot', 'kntq_usd', (v) => d3.format('.4f')(+v));
+  cell('t_fees', 'snapshot', 'eligible_fees_usd');
+  cell('t_owed', 'snapshot', 'owed_to_buyback_usd');
+  cell('t_bought', 'snapshot', 'kntq_bought');
+  cell('t_wallet', 'snapshot', 'buyback_wallet', txt);
+
+  const rows = (name, id, cols) => dash.draw(name, (tb) => {
+    const s = dash.data(id);
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      for (const [f, cls, kind] of cols) {
+        const td = tr.insertCell();
+        if (cls) td.className = cls;
+        const v = r[f];
+        if (kind === 'pill') {
+          const good = v === 'confirmed' || v === 'True';
+          const sp = document.createElement('span');
+          sp.className = 'tz-pill ' + (good ? 'tz-pill--ok' : 'tz-pill--warn');
+          sp.textContent = v === 'True' ? 'ok' : v === 'False' ? 'alert' : v;
+          td.appendChild(sp);
+        } else if (kind === 'yn') td.textContent = v === 'True' ? 'Yes' : 'No';
+        else td.textContent = v == null || v === '' ? '—' : cls === 'n' ? fmt(v) : String(v).replace(/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d:\d\d)(\.\d+)?Z?$/, '$1 $2');
+      }
+    }
+  });
+  rows('stream_rows', 'streams', [['stream'], ['live', '', 'yn'], ['tesera_fee'], ['fees_to_date_usd', 'n'], ['activity', 'note'], ['evidence', 'note']]);
+  rows('weekly_rows', 'weekly', [['week_start'], ['relay_fees_usd', 'n'], ['owed_to_buyback_usd', 'n'], ['kntq_bought', 'n'], ['kntq_bought_usd', 'n']]);
+  rows('wallet_rows', 'wallets', [['role'], ['status', '', 'pill'], ['chain'], ['address', 'addr'], ['native', 'n'], ['usdc', 'n'], ['last_inflow_utc', 'note'], ['evidence', 'note']]);
+  rows('check_rows', 'checks', [['check'], ['ok', '', 'pill'], ['detail', 'note']]);
+</script>

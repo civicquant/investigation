@@ -1,0 +1,359 @@
+<meta name="dash-one-writer">
+<style>
+  .vx { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .vx-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .vx-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; max-width: 68ch; margin: var(--cds-gap-sm) 0 0; }
+  .vx-lede b, .vx-num { font-variant-numeric: tabular-nums; }
+  .vx-snap, .vx-cap { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; max-width: 72ch; }
+  .vx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .vx-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .vx-tile--bad { border-color: var(--color-bad); }
+  .vx-tile--warn { border-color: var(--color-warn); }
+  .vx-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  .vx-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .vx-u { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .vx-pill { align-self: flex-start; font-size: var(--cds-font-size-caption); padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .vx-pill--bad { color: var(--color-bad); }
+  .vx-pill--warn { color: var(--color-warn); }
+  .vx-pill--ok { color: var(--color-ok); }
+  .vx-pill--muted { color: var(--color-fg-muted); }
+  .vx-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .vx-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .vx-sec > p { margin: 0; max-width: 72ch; line-height: 1.5; }
+  .vx-chart { position: relative; min-height: 200px; width: 100%; }
+  .vx-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .vx-chart .domain, .vx-chart .tick line { stroke: var(--cds-chart-grid); }
+  .vx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); max-width: 260px; z-index: 2; }
+  .vx-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .vx-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .vx-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .vx-sw--team { background: var(--color-warn); }
+  .vx-scroll { overflow-x: auto; }
+  .vx-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .vx-table th, .vx-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .vx-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .vx-table td.n, .vx-table th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vx-table td.note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); min-width: 220px; }
+  .vx-table tr.total td { font-weight: var(--cds-font-weight-medium); }
+  .vx-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); align-items: start; }
+  .vx-two > * { min-width: 0; }
+  .vx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); margin: 0; }
+  .vx-stats div { display: flex; flex-direction: column; gap: 2px; }
+  .vx-stats dt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .vx-stats dd { margin: 0; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+  .vx-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .vx-details ul { line-height: 1.5; max-width: 72ch; }
+  [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="vx">
+  <header id="top">
+    <h1 class="vx-title">Vex: how much money actually moves through it</h1>
+    <p class="vx-lede">Across every fee stream we could find on-chain, Vex has earned about <b data-draw="total" data-source="total_fees">—</b> since launch. The $VEX token is valued at <b data-draw="fdv" data-source="snapshot" data-field="fdv_usd" data-row="0">—</b>, which is <b data-draw="multiple" data-source="fdv_multiple">—</b> times that. Only <b data-draw="outside" data-source="snapshot" data-field="outside_depositors" data-row="0">—</b> outside wallets have paid into Vex Inference.</p>
+    <p class="vx-snap">Robinhood Chain snapshot at block <span data-draw="block" data-source="snapshot" data-field="block" data-row="0">—</span>, <span data-draw="gen" data-source="snapshot" data-field="generated_utc" data-row="0">—</span> UTC. VEX at $<span data-draw="px" data-source="snapshot" data-field="vex_usd" data-row="0">—</span>.</p>
+  </header>
+
+  <section class="vx-tiles" id="tiles">
+    <article class="vx-tile" id="tile-fdv">
+      <span class="vx-k">$VEX fully diluted value</span>
+      <span class="vx-v" data-draw="t_fdv" data-source="snapshot" data-field="fdv_usd" data-row="0">—</span>
+      <span class="vx-u">USD, 1B tokens at the pool price</span>
+      <span class="vx-pill vx-pill--muted">Market</span>
+    </article>
+    <article class="vx-tile vx-tile--bad" id="tile-fees">
+      <span class="vx-k">Lifetime fees found, all streams</span>
+      <span class="vx-v" data-draw="t_total" data-source="total_fees">—</span>
+      <span class="vx-u">USD since launch on Jul 3</span>
+      <span class="vx-pill vx-pill--bad">Revenue</span>
+    </article>
+    <article class="vx-tile vx-tile--warn" id="tile-payers">
+      <span class="vx-k">Wallets paying swap fees, October</span>
+      <span class="vx-v" data-draw="t_oct" data-source="fee_payers" data-field="fee_payers" data-where="month=2026-10">—</span>
+      <span class="vx-u">down from <span data-draw="t_aug" data-source="fee_payers" data-field="fee_payers" data-where="month=2026-08">—</span> in August</span>
+      <span class="vx-pill vx-pill--warn">Users</span>
+    </article>
+    <article class="vx-tile vx-tile--bad" id="tile-inference">
+      <span class="vx-k">Outside wallets using Vex Inference</span>
+      <span class="vx-v" data-draw="t_outside" data-source="snapshot" data-field="outside_depositors" data-row="0">—</span>
+      <span class="vx-u">who deposited $<span data-draw="t_outside_usd" data-source="inference" data-field="usd" data-where="item=From outside wallets">—</span> in total</span>
+      <span class="vx-pill vx-pill--bad">Inference</span>
+    </article>
+  </section>
+
+  <section class="vx-sec" id="streams">
+    <h2>Where the fees came from, and where they went</h2>
+    <p>Vex charges a fee on trades its Desktop agent makes: 0.25% on swaps and bridges, paid to the treasury, and an integrator fee on Lighter perps, paid to a separate collector wallet. Vex Inference adds a 15% share on AI usage. The team's stated policy is that 85% of fees buy back and burn VEX.</p>
+    <div class="vx-legend" id="streams-legend">
+      <span><i class="vx-sw" data-draw="sw_main"></i>Treasury, ops or burn</span>
+      <span><i class="vx-sw vx-sw--team"></i>Passed to team wallets</span>
+    </div>
+    <div class="vx-chart" data-draw="streams_chart" data-source="streams" id="streams-chart">—</div>
+    <div class="vx-scroll">
+      <table class="vx-table" data-source="streams" data-row-key="stream" id="streams-table">
+        <thead><tr>
+          <th data-field="stream">Stream</th>
+          <th class="n" data-field="usd">USD, lifetime</th>
+          <th data-field="went_to">Went to</th>
+          <th data-field="note">What the chain shows</th>
+        </tr></thead>
+        <tbody data-draw="streams_rows"></tbody>
+      </table>
+    </div>
+    <p class="vx-cap">The largest stream, Lighter perps fees, was withdrawn to team wallets and never reached the treasury or a buyback. The last VEX burn was on <span data-draw="lastburn" data-source="snapshot" data-field="last_burn" data-row="0">—</span>.</p>
+  </section>
+
+  <section class="vx-sec" id="payers">
+    <h2>Wallets paying swap fees, per month</h2>
+    <p>Each bar counts the distinct wallets that paid the 0.25% swap fee into the Robinhood Chain treasury that month. Usage peaked in August and has nearly stopped.</p>
+    <div class="vx-chart" data-draw="payers_chart" data-source="fee_payers" id="payers-chart">—</div>
+    <p class="vx-cap">November counts to Nov 11. Base and Ethereum treasuries add a few dollars and stopped receiving fees on Oct 9 and Oct 20.</p>
+  </section>
+
+  <section class="vx-sec" id="inference">
+    <h2>Vex Inference: almost every dollar came from the team</h2>
+    <p><b class="vx-num" data-draw="inf_team" data-source="inference" data-field="usd" data-where="item=From team or recycled wallets">—</b> of the <b class="vx-num" data-draw="inf_all" data-source="inference" data-field="usd" data-where="item=Deposited, all wallets">—</b> deposited came from team wallets or from VEX the deposit wallet had just handed out. Usage converted to pay for compute comes to <b class="vx-num" data-draw="inf_used" data-source="inference" data-field="usd" data-where="item=Converted to USDG for compute (usage)">—</b>. No deposits have arrived since <span data-draw="lastdep" data-source="snapshot" data-field="last_deposit" data-row="0">—</span>.</p>
+    <div class="vx-two">
+      <div class="vx-scroll">
+        <table class="vx-table" data-source="inference" data-row-key="item" id="inference-table">
+          <thead><tr><th data-field="item">Flow</th><th class="n" data-field="usd">USD</th></tr></thead>
+          <tbody data-draw="inference_rows"></tbody>
+        </table>
+      </div>
+      <div class="vx-scroll">
+        <table class="vx-table" data-source="depositors" data-row-key="wallet" id="depositors-table">
+          <thead><tr>
+            <th data-field="wallet">Signing wallet</th>
+            <th class="n" data-field="usd">USD</th>
+            <th data-field="first">First deposit</th>
+            <th data-field="kind">Who</th>
+          </tr></thead>
+          <tbody data-draw="depositor_rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vx-cap">"Team or recycled" means the wallet burned team VEX, was funded by the deposit wallet or the treasury, or is the treasury itself. The largest, 0.44 ETH, was swapped to USDG and moved to the ops wallet within 75 minutes, which looks like seed money for compute.</p>
+  </section>
+
+  <section class="vx-sec" id="token">
+    <h2>The token market</h2>
+    <dl class="vx-stats">
+      <div><dt>Pool liquidity</dt><dd data-draw="liq" data-source="snapshot" data-field="liquidity_usd" data-row="0">—</dd></div>
+      <div><dt>Volume, last 24h</dt><dd data-draw="vol" data-source="snapshot" data-field="volume_24h_usd" data-row="0">—</dd></div>
+      <div><dt>VEX burned, all time</dt><dd data-draw="burned" data-source="snapshot" data-field="burned_vex" data-row="0">—</dd></div>
+      <div><dt>Share of supply burned</dt><dd data-draw="burnpct" data-source="snapshot" data-field="burned_pct_supply" data-row="0">—</dd></div>
+    </dl>
+    <p class="vx-cap">VEX/VIRTUAL Uniswap pool on Robinhood Chain, from DexScreener. Most burns were a one-off by a team wallet; usage has burned about one cent of VEX.</p>
+  </section>
+
+  <section class="vx-sec" id="downloads">
+    <h2>Desktop downloads by platform</h2>
+    <p>The Desktop app ships frequently, so the software is being built. Its download counts are hard to trust as users: each release splits almost evenly across Windows, macOS and Linux, where real users usually lean heavily to Windows. Crawlers and mirrors that fetch every file produce that pattern.</p>
+    <div class="vx-scroll">
+      <table class="vx-table" data-source="downloads" data-row-key="release" id="downloads-table">
+        <thead><tr>
+          <th data-field="release">Release</th><th data-field="date">Published</th>
+          <th class="n" data-field="windows">Windows</th><th class="n" data-field="macos">macOS</th><th class="n" data-field="linux">Linux</th>
+          <th class="n" data-field="update_checks">Update checks</th>
+        </tr></thead>
+        <tbody data-draw="download_rows"></tbody>
+      </table>
+    </div>
+    <p class="vx-cap">Installer downloads from GitHub releases. Update checks are auto-updater fetches of the release manifest.</p>
+  </section>
+
+  <details class="vx-details" id="method">
+    <summary>Method and caveats</summary>
+    <ul>
+      <li>Addresses: Inference deposits 0xf36a…81C5 and treasury 0xe341…6E94 (both plain wallets), $VEX 0x8Ff9…796b, Lighter fee collector 0x10Ce…3C03 (account 743799). The treasury and collector addresses come from Vex's own source code.</li>
+      <li>Transfers come from Alchemy on Robinhood Chain, Base, Ethereum and BNB Chain. Arbitrum, Optimism, Polygon and Linea were not checked. The Solana treasury is unused in Vex's code and has had no activity since Sep 23.</li>
+      <li>A depositor is the wallet that signed the transaction. Only ETH, USDG, USDC, VIRTUAL, WETH and VEX are valued. Look-alike and airdropped spam tokens are left out.</li>
+      <li>Inference billing happens off-chain against an in-app balance, so individual requests are invisible. Deposits still cap what users could have spent.</li>
+      <li>"Team", "ops wallet" and the Lighter withdrawal relayer are labels inferred from how money moved, not confirmed by Vex.</li>
+      <li>Prices: VEX from DexScreener, ETH and VIRTUAL from CoinGecko, at the snapshot time. Older flows are valued at today's prices.</li>
+      <li>Nothing here is investment advice.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  const usd = (v) => {
+    const a = Math.abs(v);
+    if (a >= 1000) return '$' + d3.format(',.0f')(v);
+    if (a >= 1) return '$' + d3.format(',.2f')(v);
+    return v === 0 ? '$0' : '$' + d3.format('.2~f')(v);
+  };
+  const rowOf = (s, where) => !where ? s.data[0] : s.data.find((r) => r[where[0]] === where[1]);
+  const cell = (name, id, where, field, f) => dash.draw(name, (el) => {
+    const s = dash.data(id);
+    const r = s.status === 'ok' ? rowOf(s, where) : null;
+    el.textContent = r && r[field] !== '' && r[field] != null ? f(r[field]) : '—';
+  });
+  const val = (name, id, f) => dash.draw(name, (el) => {
+    const s = dash.data(id);
+    el.textContent = s.status === 'ok' && s.data != null ? f(s.data) : '—';
+  });
+
+  dash.calc('total_fees', {
+    inputs: ['streams'],
+    title: 'Lifetime fees, all streams',
+    description: 'Sum of every fee stream found on-chain, in USD.',
+    fn: (streams) => d3.sum(streams, (r) => +r.usd),
+  });
+  dash.calc('fdv_multiple', {
+    inputs: ['snapshot', 'total_fees'],
+    title: 'Token value as a multiple of lifetime fees',
+    description: 'Fully diluted value divided by lifetime fees found.',
+    fn: (snapshot, total) => snapshot[0] && total ? +snapshot[0].fdv_usd / total : null,
+  });
+
+  val('total', 'total_fees', usd);
+  val('t_total', 'total_fees', (v) => d3.format(',.0f')(v));
+  val('multiple', 'fdv_multiple', (v) => d3.format(',.0f')(v));
+  cell('fdv', 'snapshot', null, 'fdv_usd', (v) => usd(+v));
+  cell('t_fdv', 'snapshot', null, 'fdv_usd', (v) => d3.format(',.0f')(+v));
+  cell('outside', 'snapshot', null, 'outside_depositors', (v) => v);
+  cell('t_outside', 'snapshot', null, 'outside_depositors', (v) => v);
+  cell('t_outside_usd', 'inference', ['item', 'From outside wallets'], 'usd', (v) => d3.format(',.2f')(+v));
+  cell('block', 'snapshot', null, 'block', (v) => d3.format(',')(+v));
+  cell('gen', 'snapshot', null, 'generated_utc', (v) => String(v).replace('T', ' ').slice(0, 16));
+  cell('px', 'snapshot', null, 'vex_usd', (v) => String(+v));
+  cell('t_oct', 'fee_payers', ['month', '2026-10'], 'fee_payers', (v) => v);
+  cell('t_aug', 'fee_payers', ['month', '2026-08'], 'fee_payers', (v) => v);
+  cell('lastburn', 'snapshot', null, 'last_burn', (v) => d3.utcFormat('%b %-d, %Y')(new Date(v + 'T00:00:00Z')));
+  cell('lastdep', 'snapshot', null, 'last_deposit', (v) => d3.utcFormat('%b %-d')(new Date(v + 'T00:00:00Z')));
+  cell('inf_team', 'inference', ['item', 'From team or recycled wallets'], 'usd', (v) => usd(+v));
+  cell('inf_all', 'inference', ['item', 'Deposited, all wallets'], 'usd', (v) => usd(+v));
+  cell('inf_used', 'inference', ['item', 'Converted to USDG for compute (usage)'], 'usd', (v) => usd(+v));
+  cell('liq', 'snapshot', null, 'liquidity_usd', (v) => usd(+v));
+  cell('vol', 'snapshot', null, 'volume_24h_usd', (v) => usd(+v));
+  cell('burned', 'snapshot', null, 'burned_vex', (v) => d3.format(',')(+v) + ' VEX');
+  cell('burnpct', 'snapshot', null, 'burned_pct_supply', (v) => d3.format('.3~f')(+v) + '%');
+  dash.draw('sw_main', (el) => { el.style.background = dash.colors[0]; });
+
+  const isTeam = (r) => r.went_to === 'Team wallets';
+
+  dash.draw('streams_rows', (tb) => {
+    const s = dash.data('streams');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      const add = (t, c) => { const td = tr.insertCell(); td.textContent = t; if (c) td.className = c; return td; };
+      add(r.stream); add(usd(+r.usd), 'n');
+      const w = add(r.went_to || '—');
+      if (isTeam(r)) w.style.color = 'var(--color-warn)';
+      add(r.note, 'note');
+    }
+    const tr = tb.insertRow(); tr.className = 'total';
+    tr.insertCell().textContent = 'Total';
+    const td = tr.insertCell(); td.className = 'n'; td.textContent = usd(d3.sum(s.data, (r) => +r.usd));
+    tr.insertCell(); tr.insertCell();
+  });
+
+  dash.draw('inference_rows', (tb) => {
+    const s = dash.data('inference');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      tr.insertCell().textContent = r.item;
+      const td = tr.insertCell(); td.className = 'n'; td.textContent = usd(+r.usd);
+    }
+  });
+
+  dash.draw('depositor_rows', (tb) => {
+    const s = dash.data('depositors');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      const a = tr.insertCell(); a.textContent = r.wallet; a.style.fontFamily = 'ui-monospace, monospace';
+      const u = tr.insertCell(); u.className = 'n'; u.textContent = usd(+r.usd);
+      tr.insertCell().textContent = d3.utcFormat('%b %-d')(new Date(r.first + 'T00:00:00Z'));
+      const k = tr.insertCell(); const p = document.createElement('span');
+      p.className = 'vx-pill ' + (r.kind === 'Outside' ? 'vx-pill--ok' : 'vx-pill--warn'); p.textContent = r.kind; k.appendChild(p);
+    }
+  });
+
+  dash.draw('download_rows', (tb) => {
+    const s = dash.data('downloads');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      tr.insertCell().textContent = r.release;
+      tr.insertCell().textContent = d3.utcFormat('%b %-d')(new Date(r.date + 'T00:00:00Z'));
+      for (const k of ['windows', 'macos', 'linux', 'update_checks']) {
+        const td = tr.insertCell(); td.className = 'n'; td.textContent = d3.format(',')(+r[k]);
+      }
+    }
+  });
+
+  function tipIn(el) {
+    const tip = document.createElement('div');
+    tip.className = 'vx-tip'; tip.hidden = true; el.appendChild(tip);
+    return (lines, x, y) => {
+      if (lines == null) { tip.hidden = true; return; }
+      tip.replaceChildren(...lines.map((line, i) => { const d = document.createElement('div'); d.textContent = line; if (i === 0) d.style.fontWeight = '600'; return d; }));
+      tip.hidden = false;
+      const w = el.clientWidth, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + 'px';
+      tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + 'px';
+    };
+  }
+
+  dash.draw('streams_chart', (el) => {
+    const s = dash.data('streams');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Failed to load' : '—'; return; }
+    const rows = s.data.map((r) => ({...r, v: +r.usd}));
+    const W = el.clientWidth || 600, rowH = 30, top = 4;
+    const H = top + rows.length * rowH;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Horizontal bars of lifetime fees by stream; Lighter perps fees, passed to team wallets, dwarf every other stream');
+    const narrow = W < 520;
+    const probe = svg.append('text');
+    const labelW = Math.min(W * (narrow ? 0.45 : 0.38), d3.max(rows, (r) => { probe.text(r.stream); return probe.node().getComputedTextLength(); }) + 12);
+    probe.text(usd(d3.max(rows, (r) => r.v)));
+    const valW = probe.node().getComputedTextLength() + 10; probe.remove();
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v)]).range([labelW, W - valW]);
+    const tip = tipIn(el);
+    rows.forEach((r, i) => {
+      const y = top + i * rowH, g = svg.append('g');
+      g.append('text').attr('x', 0).attr('y', y + rowH / 2).attr('dy', '0.35em').text(r.stream).style('fill', 'var(--color-fg)')
+        .each(function () { let t = r.stream; while (this.getComputedTextLength() > labelW - 10 && t.length > 4) { t = t.slice(0, -2); this.textContent = t + '…'; } });
+      const bw = Math.max(r.v > 0 ? 2 : 0, x(r.v) - labelW);
+      g.append('rect').attr('x', labelW).attr('y', y + 6).attr('width', bw).attr('height', rowH - 12).attr('rx', 2)
+        .style('fill', isTeam(r) ? 'var(--color-warn)' : dash.colors[0]);
+      g.append('text').attr('x', labelW + bw + 6).attr('y', y + rowH / 2).attr('dy', '0.35em').text(usd(r.v));
+      g.append('rect').attr('x', 0).attr('y', y).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+        .on('pointermove', (e) => { const [px] = d3.pointer(e, el); tip([r.stream, usd(r.v) + (r.went_to ? ' → ' + r.went_to : ''), r.note], px, y); })
+        .on('pointerleave', () => tip(null));
+    });
+  });
+
+  dash.draw('payers_chart', (el) => {
+    const s = dash.data('fee_payers');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Failed to load' : '—'; return; }
+    const rows = s.data.map((r) => ({month: r.month, n: +r.fee_payers, tx: +r.fee_txs}));
+    const W = el.clientWidth || 600, H = 200, m = {t: 18, b: 26, r: 8};
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.n) * 1.1]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Bars of distinct wallets paying swap fees per month, peaking in August and falling to a handful by November');
+    const ya = svg.append('g').call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~d')));
+    const ml = ya.node().getBBox().width + 8; ya.attr('transform', `translate(${ml},0)`);
+    const fmtM = (k) => d3.utcFormat('%b')(new Date(k + '-01T00:00:00Z'));
+    const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([ml, W - m.r]).padding(0.35);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(fmtM).tickSizeOuter(0));
+    const tip = tipIn(el);
+    rows.forEach((r) => {
+      svg.append('rect').attr('x', x(r.month)).attr('width', x.bandwidth()).attr('y', y(r.n)).attr('height', y(0) - y(r.n)).attr('rx', 2)
+        .style('fill', dash.colors[0]);
+      svg.append('text').attr('x', x(r.month) + x.bandwidth() / 2).attr('y', y(r.n) - 4).attr('text-anchor', 'middle').text(r.n);
+      svg.append('rect').attr('x', x(r.month)).attr('y', m.t).attr('width', x.bandwidth()).attr('height', H - m.b - m.t).style('fill', 'transparent')
+        .on('pointermove', (e) => { const [px, py] = d3.pointer(e, el); tip([fmtM(r.month) + ' 2026', r.n + ' paying wallets', r.tx + ' fee payments'], px, py); })
+        .on('pointerleave', () => tip(null));
+    });
+  });
+</script>

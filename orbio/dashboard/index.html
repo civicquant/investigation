@@ -1,0 +1,291 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .pz { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .pz-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .pz-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; max-width: 70ch; margin: var(--cds-gap-sm) 0 0; }
+  .pz-lede b { font-variant-numeric: tabular-nums; }
+  .pz-snap, .pz-cap { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; max-width: 80ch; line-height: 1.45; }
+  .pz-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .pz-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .pz-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  .pz-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.9rem; font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; }
+  .pz-u { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pz-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .pz-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .pz-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+  .pz-grid2 > * { min-width: 0; }
+  .pz-chart { position: relative; min-height: 220px; }
+  .pz-chart h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .pz-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .pz-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pz-scroll { overflow-x: auto; }
+  .pz-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .pz-table th, .pz-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .pz-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pz-table td.n, .pz-table th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pz-table td.addr { font-family: var(--font-mono, monospace); font-size: var(--cds-font-size-caption); word-break: break-all; }
+  .pz-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .pz-details ul { line-height: 1.5; max-width: 76ch; }
+</style>
+<style>
+  .pz-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+  .pz-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--sw); }
+  .pz-flag { color: var(--color-warn); }
+</style>
+<div class="pz">
+  <header id="top">
+    <h1 class="pz-title">Orbio CREDIT: how much is used, and how much is traded?</h1>
+    <p class="pz-lede">Since <b data-draw="first" data-source="snapshot" data-field="first_day" data-row="0">—</b>, wallets have activated <b data-draw="act" data-source="snapshot" data-field="activated_credit" data-row="0">—</b> CREDIT into Orbio inference, and Orbio's protocol fees total <b data-draw="fees" data-source="snapshot" data-field="protocol_fees" data-row="0">—</b>. For each CREDIT activated, <b data-draw="tpa" data-source="snapshot" data-field="trade_per_activated" data-row="0">—</b> CREDIT changed hands on the order book and Uniswap.</p>
+    <p class="pz-snap">Read from Robinhood Chain at block <span data-draw="block" data-source="snapshot" data-field="block" data-row="0">—</span>, <span data-draw="gen" data-source="snapshot" data-field="generated_utc" data-row="0">—</span> UTC. Figures are token transfers, contract state and events in transaction receipts. A "wallet" is the address that sent the transaction. The wash signals below are patterns to look into, not verdicts.</p>
+  </header>
+
+  <section class="pz-tiles" id="tiles">
+    <article class="pz-tile" id="tile-act30"><span class="pz-k">CREDIT activated, last 30 days</span><span class="pz-v" data-draw="t_act30" data-source="snapshot" data-field="activated_30d" data-row="0">—</span><span class="pz-u">1 CREDIT = $1 of inference</span></article>
+    <article class="pz-tile" id="tile-fees30"><span class="pz-k">Protocol fees, last 30 days</span><span class="pz-v" data-draw="t_fees30" data-source="snapshot" data-field="protocol_fees_30d" data-row="0">—</span><span class="pz-u">activation fee + book fee swept</span></article>
+    <article class="pz-tile" id="tile-price"><span class="pz-k">Average price paid on the book</span><span class="pz-v" data-draw="t_price" data-source="snapshot" data-field="book_avg_price" data-row="0">—</span><span class="pz-u">USDG per CREDIT; best ask now <span data-draw="t_best" data-source="snapshot" data-field="best_ask_usdg" data-row="0">—</span></span></article>
+    <article class="pz-tile" id="tile-depth"><span class="pz-k">Unsold CREDIT on the book</span><span class="pz-v" data-draw="t_depth" data-source="snapshot" data-field="book_depth_credit" data-row="0">—</span><span class="pz-u">of <span data-draw="t_supply" data-source="snapshot" data-field="credit_supply" data-row="0">—</span> CREDIT in supply</span></article>
+    <article class="pz-tile" id="tile-conv"><span class="pz-k">Bought CREDIT that the buyer activated</span><span class="pz-v" data-draw="t_conv" data-source="snapshot" data-field="bought_activated_pct" data-row="0">—</span><span class="pz-u">% of CREDIT bought on the book or DEX</span></article>
+    <article class="pz-tile" id="tile-tpa"><span class="pz-k">Traded per CREDIT activated</span><span class="pz-v" data-draw="t_tpa" data-source="snapshot" data-field="trade_per_activated" data-row="0">—</span><span class="pz-u">CREDIT through book + DEX, all time</span></article>
+  </section>
+
+  <section class="pz-sec" id="revenue">
+    <h2>What the protocol earns</h2>
+    <p class="pz-cap">Two fees are on now: <span data-draw="r_abps" data-source="snapshot" data-field="activation_fee_bps" data-row="0">—</span> bps kept from each activation (read from each ActivationFeeCharged event) and <span data-draw="r_bbps" data-source="snapshot" data-field="book_fee_bps" data-row="0">—</span> bps of USDG on book buys (counted when swept to the Exchange's fee recipient). The inference itself is paid for out of ORBIO trading fees, which this page doesn't count.</p>
+    <div class="pz-tiles">
+      <article class="pz-tile" id="tile-actfee"><span class="pz-k">Activation fees, all time</span><span class="pz-v" data-draw="r_act" data-source="snapshot" data-field="activation_fees" data-row="0">—</span><span class="pz-u">CREDIT kept</span></article>
+      <article class="pz-tile" id="tile-bookfee"><span class="pz-k">Book fees swept</span><span class="pz-v" data-draw="r_book" data-source="snapshot" data-field="book_fees_swept" data-row="0">—</span><span class="pz-u">USDG; <span data-draw="r_unswept" data-source="snapshot" data-field="book_fees_unswept" data-row="0">—</span> not yet swept</span></article>
+    </div>
+    <div class="pz-chart" id="chart-fees" data-source="daily"><h3>Protocol fees per day (USD)</h3><div class="pz-legend"><span data-i="0">activation fee</span><span data-i="1">book fee swept</span></div><div data-draw="c_fees"></div></div>
+  </section>
+
+  <section class="pz-sec" id="demand">
+    <h2>Inference demand: CREDIT activated</h2>
+    <p class="pz-cap">An activation burns CREDIT into Orbio API balance, so this is the most inference Orbio has been paid to serve. <span data-draw="d_n" data-source="snapshot" data-field="activations" data-row="0">—</span> activations by <span data-draw="d_w" data-source="snapshot" data-field="activators" data-row="0">—</span> wallets.</p>
+    <div class="pz-grid2">
+      <div class="pz-chart" id="chart-act" data-source="daily"><h3>CREDIT activated per day</h3><div data-draw="c_act"></div></div>
+      <div class="pz-chart" id="chart-activators" data-source="daily"><h3>Wallets activating per day</h3><div data-draw="c_activators"></div></div>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="book">
+    <h2>Order book: volume and price</h2>
+    <p class="pz-cap"><span data-draw="b_buyers" data-source="snapshot" data-field="book_buyers" data-row="0">—</span> wallets made <span data-draw="b_buys" data-source="snapshot" data-field="book_buys" data-row="0">—</span> buys, paying <span data-draw="b_usdg" data-source="snapshot" data-field="book_usdg" data-row="0">—</span> USDG for <span data-draw="b_credit" data-source="snapshot" data-field="book_credit" data-row="0">—</span> CREDIT. A buy is a transaction that sent USDG to the Exchange; its CREDIT is what the Exchange released or burned in the same transaction.</p>
+    <div class="pz-grid2">
+      <div class="pz-chart" id="chart-bookusdg" data-source="daily"><h3>USDG spent on the book per day</h3><div data-draw="c_bookusdg"></div></div>
+      <div class="pz-chart" id="chart-price" data-source="daily"><h3>Average price paid (USDG per CREDIT)</h3><div data-draw="c_price"></div></div>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="supply">
+    <h2>Supply: minted against activated</h2>
+    <p class="pz-cap">Activated CREDIT is <span data-draw="s_pct" data-source="snapshot" data-field="minted_activated_pct" data-row="0">—</span>% of all CREDIT minted. Staking mints <span data-draw="s_stk" data-source="snapshot" data-field="minted_staking" data-row="0">—</span> of it (auto-listed or claimed), the agent vault <span data-draw="s_ag" data-source="snapshot" data-field="minted_agents" data-row="0">—</span>, the Exchange <span data-draw="s_ex" data-source="snapshot" data-field="minted_exchange" data-row="0">—</span> (orders imported from the legacy book, matching legacyImportState()), and other mints <span data-draw="s_oth" data-source="snapshot" data-field="minted_other" data-row="0">—</span>. Staking auto-listed <span data-draw="s_auto" data-source="snapshot" data-field="autolisted" data-row="0">—</span> on the book and wallets listed <span data-draw="s_list" data-source="snapshot" data-field="listed_by_wallets" data-row="0">—</span>.</p>
+    <div class="pz-chart" id="chart-supply" data-source="daily"><h3>Cumulative CREDIT</h3><div class="pz-legend"><span data-i="0">minted</span><span data-i="1">activated</span></div><div data-draw="c_supply"></div></div>
+    <div class="pz-tiles">
+      <article class="pz-tile" id="tile-staked"><span class="pz-k">ORBIO staked now</span><span class="pz-v" data-draw="s_orbio" data-source="snapshot" data-field="orbio_staked" data-row="0">—</span><span class="pz-u">totalStaked()</span></article>
+      <article class="pz-tile" id="tile-proceeds"><span class="pz-k">USDG paid out to sellers</span><span class="pz-v" data-draw="s_proc" data-source="snapshot" data-field="proceeds_usdg" data-row="0">—</span><span class="pz-u">plus <span data-draw="s_pay" data-source="snapshot" data-field="payout_usdg" data-row="0">—</span> routed to ORBIO via Payout</span></article>
+      <article class="pz-tile" id="tile-eth"><span class="pz-k">Locked for Ethereum CREDIT</span><span class="pz-v" data-draw="s_eth" data-source="snapshot" data-field="bridge_locked_eth" data-row="0">—</span><span class="pz-u">net CREDIT into the bridge</span></article>
+      <article class="pz-tile" id="tile-sol"><span class="pz-k">Locked for Solana CREDIT</span><span class="pz-v" data-draw="s_sol" data-source="snapshot" data-field="bridge_locked_sol" data-row="0">—</span><span class="pz-u">net CREDIT into the bridge</span></article>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="dex">
+    <h2>Uniswap trading</h2>
+    <p class="pz-cap">CREDIT moved in or out of the Uniswap v4 PoolManager or the v3 USDG/CREDIT 1% pool in transactions with a Swap event: <span data-draw="x_vol" data-source="snapshot" data-field="dex_volume_credit" data-row="0">—</span> CREDIT in <span data-draw="x_n" data-source="snapshot" data-field="dex_swaps" data-row="0">—</span> swap transactions by <span data-draw="x_w" data-source="snapshot" data-field="dex_traders" data-row="0">—</span> wallets. A swap routed through both pools counts both legs.</p>
+    <div class="pz-grid2">
+      <div class="pz-chart" id="chart-dex" data-source="daily"><h3>DEX CREDIT volume per day</h3><div data-draw="c_dex"></div></div>
+      <div class="pz-chart" id="chart-ratio" data-source="daily"><h3>CREDIT traded per CREDIT activated, per day</h3><div data-draw="c_ratio"></div></div>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="agents">
+    <h2>Agent launchpad</h2>
+    <p class="pz-cap"><span data-draw="a_n" data-source="snapshot" data-field="agents_launched" data-row="0">—</span> agents launched through the agent vault. <span data-draw="a_act" data-source="snapshot" data-field="agents_activated" data-row="0">—</span> of their agent wallets have activated CREDIT, as sender or beneficiary.</p>
+    <div class="pz-chart" id="chart-agents" data-source="daily"><h3>Agents launched per day</h3><div data-draw="c_agents"></div></div>
+  </section>
+
+  <section class="pz-sec" id="wash">
+    <h2>Wash signals</h2>
+    <p class="pz-cap">Patterns that organic use wouldn't usually make. Each counts wallets, and one operator can run many wallets, so these are lower bounds.</p>
+    <div class="pz-tiles">
+      <article class="pz-tile" id="tile-self"><span class="pz-k">Book buyers who also list on the book</span><span class="pz-v" data-draw="w_self" data-source="snapshot" data-field="self_trade_wallets" data-row="0">—</span><span class="pz-u">wallets, <span data-draw="w_selfpct" data-source="snapshot" data-field="self_trade_book_pct" data-row="0">—</span>% of CREDIT bought on the book</span></article>
+      <article class="pz-tile" id="tile-rt"><span class="pz-k">Bought on the book, sold on Uniswap within 24h</span><span class="pz-v" data-draw="w_rt" data-source="snapshot" data-field="round_trip_credit" data-row="0">—</span><span class="pz-u">CREDIT by <span data-draw="w_rtw" data-source="snapshot" data-field="round_trip_wallets" data-row="0">—</span> wallets, <span data-draw="w_rtpct" data-source="snapshot" data-field="round_trip_book_pct" data-row="0">—</span>% of book volume</span></article>
+      <article class="pz-tile" id="tile-never"><span class="pz-k">Buyers who never activated</span><span class="pz-v" data-draw="w_never" data-source="snapshot" data-field="never_activate_buyers" data-row="0">—</span><span class="pz-u">wallets that bought on the book or DEX</span></article>
+    </div>
+
+    <h3 class="pz-k" id="conc-h">Concentration: how few wallets make each activity</h3>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="concentration" data-row-key="activity" id="conc-table">
+        <thead><tr><th data-field="activity">Activity</th><th class="n" data-field="wallets">Wallets</th><th class="n" data-field="total_credit">CREDIT</th><th class="n" data-field="top1_pct">Top wallet %</th><th class="n" data-field="top10_pct">Top 10 %</th><th class="n" data-field="wallets_for_half">Wallets for half</th></tr></thead>
+        <tbody data-draw="conc_rows"></tbody>
+      </table>
+    </div>
+
+    <h3 class="pz-k" id="conv-h">Buy → activate: how much of what each wallet bought it then activated</h3>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="conversion" data-row-key="activated_of_bought" id="conv-table">
+        <thead><tr><th data-field="activated_of_bought">Activated / bought</th><th class="n" data-field="wallets">Wallets</th><th class="n" data-field="credit_bought">CREDIT bought</th><th class="n" data-field="credit_activated">CREDIT activated</th></tr></thead>
+        <tbody data-draw="conv_rows"></tbody>
+      </table>
+    </div>
+
+    <h3 class="pz-k" id="ov-h">Overlap: which roles each wallet plays</h3>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="overlap" data-row-key="roles" id="ov-table">
+        <thead><tr><th data-field="roles">Roles</th><th class="n" data-field="wallets">Wallets</th><th class="n" data-field="book_bought">Book bought</th><th class="n" data-field="dex_volume">DEX volume</th><th class="n" data-field="activated">Activated</th></tr></thead>
+        <tbody data-draw="ov_rows"></tbody>
+      </table>
+    </div>
+
+    <h3 class="pz-k" id="bots-h">Activation rhythm, the 20 most frequent activators</h3>
+    <p class="pz-cap">Same-size share: the part of a wallet's activations at its most common amount. Gap variation: how irregular the time between activations is (0 = a fixed clock; people are usually above 1).</p>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="bots" data-row-key="wallet" id="bots-table">
+        <thead><tr><th data-field="wallet">Wallet</th><th class="n" data-field="activations">Activations</th><th class="n" data-field="activated">CREDIT</th><th class="n" data-field="modal_amount_share">Same-size share</th><th class="n" data-field="gap_cv">Gap variation</th><th data-field="signals">Signals</th></tr></thead>
+        <tbody data-draw="bot_rows"></tbody>
+      </table>
+    </div>
+
+    <h3 class="pz-k" id="top-h">Top 30 wallets by CREDIT bought, traded and activated</h3>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="wallets" data-row-key="wallet" id="top-table">
+        <thead><tr><th data-field="wallet">Wallet</th><th class="n" data-field="book_bought">Book bought</th><th class="n" data-field="book_listed">Book listed</th><th class="n" data-field="dex_bought">DEX bought</th><th class="n" data-field="dex_sold">DEX sold</th><th class="n" data-field="activated">Activated</th><th class="n" data-field="round_trip_credit">Book→DEX in 24h</th><th data-field="signals">Signals</th></tr></thead>
+        <tbody data-draw="top_rows"></tbody>
+      </table>
+    </div>
+
+    <h3 class="pz-k" id="cp-h">Where CREDIT moves: the 20 busiest addresses</h3>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="counterparties" data-row-key="address" id="cp-table">
+        <thead><tr><th data-field="address">Address</th><th data-field="label">Label</th><th class="n" data-field="credit_moved">CREDIT moved</th><th class="n" data-field="transfers">Transfers</th></tr></thead>
+        <tbody data-draw="cp_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="pz-details" id="method">
+    <summary>Method and limits</summary>
+    <ul>
+      <li>Contracts: the addresses on orbio.so/protocol/agents (Robinhood Chain). The Uniswap v4 PoolManager and the v3 USDG/CREDIT pool aren't on that page. They were identified from their bytecode and view calls (unlock() and protocolFeeController(); token0 = USDG, token1 = CREDIT, fee 1%). The Exchange's fee recipient is read from feeRecipient().</li>
+      <li>Data: every CREDIT transfer, USDG transfers to and from the Exchange, ORBIO transfers to and from Staking, and a receipt for each transaction that moved CREDIT. Receipts give the sender, the contract called, Activated and ActivationFeeCharged events, and Uniswap Swap events.</li>
+      <li>Mints are attributed by destination (Staking, agent vault, Exchange) or, for mints to wallets, by the contract the transaction called (Staking claim, agent vault claim, other).</li>
+      <li>Agents: agentOf(id) for every id below nextAgentId(). Which fields are the agent wallet and launch time was inferred from their values.</li>
+      <li>Book→DEX: CREDIT a wallet bought on the book and sold into a Uniswap pool within 24 hours, matched oldest first. This is the shape of arbitrage (the book sells below the pool price) as much as of wash trading. The reverse direction isn't counted, because book listings are often cancelled and relisted.</li>
+      <li>"Buys and lists on book" means the same sender both bought and listed. Order fills aren't decoded, so it doesn't show that a wallet filled its own order.</li>
+      <li>Not counted: inference that Orbio serves from other balances, ORBIO trading fees that fund inference, CREDIT activated on Ethereum or Solana, and who funds each wallet. Relayed or keeper transactions name the relayer as the wallet.</li>
+    </ul>
+  </details>
+</div>
+<script>
+  const fmt = (v) => {
+    v = +v; const a = Math.abs(v);
+    if (v === 0) return '0';
+    if (a >= 1000 || Number.isInteger(v)) return d3.format(',.0f')(v);
+    if (a >= 1) return d3.format(',.2f')(v);
+    return d3.format('.2~g')(v);
+  };
+  const usd = (v) => '$' + fmt(v);
+  const int = (v) => d3.format(',')(+v);
+  const txt = (v) => String(v);
+  const pct = (v) => d3.format('.1f')(+v);
+  const price = (v) => '$' + d3.format('.3f')(+v);
+  const cell = (name, id, field, f = fmt) => dash.draw(name, (el) => {
+    const s = dash.data(id), r = s.status === 'ok' ? s.data[0] : null;
+    el.textContent = r && r[field] != null && r[field] !== '' ? f(r[field]) : '—';
+  });
+  [['first', 'first_day', txt], ['act', 'activated_credit'], ['fees', 'protocol_fees', usd], ['tpa', 'trade_per_activated'],
+   ['block', 'block', int], ['gen', 'generated_utc', (v) => String(v).replace('T', ' ').slice(0, 16)],
+   ['t_act30', 'activated_30d'], ['t_fees30', 'protocol_fees_30d', usd], ['t_price', 'book_avg_price', price], ['t_best', 'best_ask_usdg', price],
+   ['t_depth', 'book_depth_credit'], ['t_supply', 'credit_supply'], ['t_conv', 'bought_activated_pct', (v) => pct(v) + '%'], ['t_tpa', 'trade_per_activated'],
+   ['r_abps', 'activation_fee_bps', int], ['r_bbps', 'book_fee_bps', int], ['r_act', 'activation_fees'], ['r_book', 'book_fees_swept', usd], ['r_unswept', 'book_fees_unswept', usd],
+   ['d_n', 'activations', int], ['d_w', 'activators', int],
+   ['b_buyers', 'book_buyers', int], ['b_buys', 'book_buys', int], ['b_usdg', 'book_usdg', usd], ['b_credit', 'book_credit'],
+   ['s_pct', 'minted_activated_pct', pct], ['s_stk', 'minted_staking'], ['s_ag', 'minted_agents'], ['s_ex', 'minted_exchange'], ['s_oth', 'minted_other'], ['s_auto', 'autolisted'], ['s_list', 'listed_by_wallets'],
+   ['s_orbio', 'orbio_staked', (v) => d3.format('.3s')(+v).replace('G', 'B')], ['s_proc', 'proceeds_usdg', usd], ['s_pay', 'payout_usdg', usd], ['s_eth', 'bridge_locked_eth'], ['s_sol', 'bridge_locked_sol'],
+   ['x_vol', 'dex_volume_credit'], ['x_n', 'dex_swaps', int], ['x_w', 'dex_traders', int],
+   ['a_n', 'agents_launched', int], ['a_act', 'agents_activated', int],
+   ['w_self', 'self_trade_wallets', int], ['w_selfpct', 'self_trade_book_pct', pct], ['w_rt', 'round_trip_credit'], ['w_rtw', 'round_trip_wallets', int], ['w_rtpct', 'round_trip_book_pct', pct],
+   ['w_never', 'never_activate_buyers', int],
+  ].forEach(([n, f, g]) => cell(n, 'snapshot', f, g));
+
+  document.querySelectorAll('.pz-legend span[data-i]').forEach((sp) => sp.style.setProperty('--sw', dash.colors[+sp.dataset.i]));
+  const short = (v) => d3.format('~s')(v);
+  const dateTicks = (x) => {
+    const dom = x.domain(), gap = Math.ceil(60 / (x.step() || 1)), ticks = [];
+    dom.forEach((d, i) => { if ((i === 0 || d.slice(8) === '01') && dom.length - 1 - i >= gap && (!ticks.length || i - dom.indexOf(ticks[ticks.length - 1]) >= gap)) ticks.push(d); });
+    ticks.push(dom[dom.length - 1]);
+    return ticks;
+  };
+  // daily chart: series = [{field, color}], kind 'bar' (stacked) or 'line'
+  const dayChart = (name, series, label, f, kind = 'bar') => dash.draw(name, (el) => {
+    const s = dash.data('daily');
+    if (s.status !== 'ok' || !s.data.length) { el.textContent = s.status === 'error' ? 'Daily data failed to load.' : '—'; return; }
+    const rows = s.data.map((r) => ({ date: r.date, v: series.map((q) => (r[q.field] === '' || r[q.field] == null ? null : +r[q.field])) }));
+    const W = el.clientWidth || 320, H = 200, m = { t: 8, r: 8, b: 22, l: 46 };
+    const top = kind === 'bar' ? d3.max(rows, (r) => d3.sum(r.v)) : d3.max(rows, (r) => d3.max(r.v));
+    const x = d3.scaleBand().domain(rows.map((r) => r.date)).range([m.l, W - m.r]).padding(0.15);
+    const y = d3.scaleLinear().domain([0, top || 1]).nice().range([H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(short))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('x2', W - m.l - m.r).style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(dateTicks(x)).tickFormat((d) => d3.utcFormat('%b %-d')(new Date(d + 'T00:00:00Z'))))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').remove())
+      .call((g) => g.selectAll('text').attr('x', (d, i, n) => i === 0 ? -x.bandwidth() / 2 : i === n.length - 1 ? x.bandwidth() / 2 : 0)
+        .attr('text-anchor', (d, i, n) => i === 0 ? 'start' : i === n.length - 1 ? 'end' : 'middle'));
+    const cx = (r) => x(r.date) + x.bandwidth() / 2;
+    if (kind === 'bar') {
+      series.forEach((q, i) => {
+        svg.append('g').selectAll('rect').data(rows).join('rect')
+          .attr('x', (r) => x(r.date)).attr('width', x.bandwidth())
+          .attr('y', (r) => y(d3.sum(r.v.slice(0, i + 1)))).attr('height', (r) => y(d3.sum(r.v.slice(0, i))) - y(d3.sum(r.v.slice(0, i + 1))))
+          .style('fill', dash.colors[i]);
+      });
+    } else {
+      series.forEach((q, i) => {
+        svg.append('path').datum(rows.filter((r) => r.v[i] != null))
+          .attr('d', d3.line().x(cx).y((r) => y(r.v[i]))).style('fill', 'none').style('stroke', dash.colors[i]).style('stroke-width', 2);
+      });
+    }
+    const tip = document.createElement('div'); tip.className = 'pz-tip'; tip.hidden = true; el.appendChild(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.date)).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.hidden = false;
+        tip.textContent = d3.utcFormat('%b %-d')(new Date(r.date + 'T00:00:00Z')) + ': ' + series.map((q, i) => (series.length > 1 ? q.label + ' ' : '') + (r.v[i] == null ? '—' : f(r.v[i]))).join(' · ');
+        tip.style.left = Math.min(Math.max(0, cx(r) - 60), W - 200) + 'px'; tip.style.top = '0px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+  dayChart('c_fees', [{ field: 'act_fee', label: 'activation' }, { field: 'book_fee_swept', label: 'book' }], 'Protocol fees per day, stacked', usd);
+  dayChart('c_act', [{ field: 'activated' }], 'CREDIT activated per day', fmt);
+  dayChart('c_activators', [{ field: 'activators' }], 'Wallets activating per day', int);
+  dayChart('c_bookusdg', [{ field: 'book_usdg' }], 'USDG spent on the book per day', usd);
+  dayChart('c_price', [{ field: 'book_avg_price' }], 'Average book price per day', price, 'line');
+  dayChart('c_supply', [{ field: 'minted_cum', label: 'minted' }, { field: 'activated_cum', label: 'activated' }], 'Cumulative CREDIT minted and activated', fmt, 'line');
+  dayChart('c_dex', [{ field: 'dex_buy', label: 'bought' }, { field: 'dex_sell', label: 'sold' }], 'DEX CREDIT volume per day', fmt);
+  dayChart('c_ratio', [{ field: 'trade_per_activated' }], 'CREDIT traded per CREDIT activated, per day', (v) => d3.format(',.1f')(v), 'line');
+  dayChart('c_agents', [{ field: 'agents_launched' }], 'Agents launched per day', int);
+
+  const rows = (name, id, cols) => dash.draw(name, (tb) => {
+    const s = dash.data(id);
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      for (const [f, cls] of cols) {
+        const td = tr.insertCell();
+        if (cls) td.className = cls;
+        const v = r[f];
+        td.textContent = v == null || v === '' ? '—' : cls === 'n' ? fmt(v) : String(v);
+        if (f === 'signals' && v) td.classList.add('pz-flag');
+      }
+    }
+  });
+  rows('conc_rows', 'concentration', [['activity'], ['wallets', 'n'], ['total_credit', 'n'], ['top1_pct', 'n'], ['top10_pct', 'n'], ['wallets_for_half', 'n']]);
+  rows('conv_rows', 'conversion', [['activated_of_bought'], ['wallets', 'n'], ['credit_bought', 'n'], ['credit_activated', 'n']]);
+  rows('ov_rows', 'overlap', [['roles'], ['wallets', 'n'], ['book_bought', 'n'], ['dex_volume', 'n'], ['activated', 'n']]);
+  rows('bot_rows', 'bots', [['wallet', 'addr'], ['activations', 'n'], ['activated', 'n'], ['modal_amount_share', 'n'], ['gap_cv', 'n'], ['signals']]);
+  rows('top_rows', 'wallets', [['wallet', 'addr'], ['book_bought', 'n'], ['book_listed', 'n'], ['dex_bought', 'n'], ['dex_sold', 'n'], ['activated', 'n'], ['round_trip_credit', 'n'], ['signals']]);
+  rows('cp_rows', 'counterparties', [['address', 'addr'], ['label'], ['credit_moved', 'n'], ['transfers', 'n']]);
+</script>

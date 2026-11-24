@@ -6,6 +6,8 @@ Alchemy free tier caps eth_getLogs at 10 blocks, so history comes from alchemy_g
 import csv
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -59,7 +61,14 @@ class Project:
     def rpc(self, method, params):
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
         req = urllib.request.Request(self.url, body, {"Content-Type": "application/json"})
-        r = json.loads(urllib.request.urlopen(req).read())
+        for wait in (2, 5, 15, None):  # Alchemy returns transient 503/429 on heavy transfer pages
+            try:
+                r = json.loads(urllib.request.urlopen(req, timeout=120).read())
+                break
+            except urllib.error.HTTPError as e:
+                if wait is None or e.code not in (429, 503):
+                    raise
+                time.sleep(wait)
         if "error" in r:
             raise RuntimeError(r["error"])
         return r["result"]

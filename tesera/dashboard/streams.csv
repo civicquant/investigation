@@ -1,0 +1,5 @@
+stream,live,tesera_fee,fees_to_date_usd,evidence,activity
+"Relay fees, private withdrawals",True,100 bps,0,Inflows to the relayer from the two privacy pools,"0 deposits, 0 withdrawals"
+Swaps through oxley,True,"{""oxley_fee"": ""none""}",0,Gateway quote shows no integrator fee,not visible on chain per gateway
+Bridges through oxley,True,none found,0,"Fee transfers in a prepared bridge go to 0x69afa05352b3797b8d08ce3b5edf27eb0585d560, 0x8255e73a05ceb0db043ec6b54a371f8e22b75fc2",fee split known wallets only
+Hyperliquid builder fees,False,not live,0,Docs: 'once they are added',

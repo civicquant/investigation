@@ -1,0 +1,6 @@
+contract,direction,counterparty,usdg,transfers,first,last
+RevenueRouter,in,Pool,85.49,3,2026-10-09,2026-10-27
+RevenueRouter,out,BuyAndBack,42.75,3,2026-10-09,2026-10-27
+RevenueRouter,out,PriorsLiquidity,42.75,3,2026-10-09,2026-10-27
+BuyAndBack,in,RevenueRouter,42.75,3,2026-10-09,2026-10-27
+PriorsLiquidity,in,RevenueRouter,42.75,3,2026-10-09,2026-10-27

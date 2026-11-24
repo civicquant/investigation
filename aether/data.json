@@ -1,30 +1,30 @@
 {
- "generated": "2026-11-11T14:19:59+00:00",
- "block": 4778198,
- "hype_usd": 72.8565,
+ "generated": "2026-11-11T19:21:08+00:00",
+ "block": 4908896,
+ "hype_usd": 72.7125,
  "app": {
   "positions": {
-   "v3": 5549,
-   "v4": 176113,
-   "total": 181662
+   "v3": 5733,
+   "v4": 183721,
+   "total": 189454
   },
   "feesHype": {
-   "v3": 1982.636,
-   "v4": 5457.582,
-   "total": 7440.218,
-   "last24h": 1091.071
+   "v3": 1993.517,
+   "v4": 5729.744,
+   "total": 7723.261,
+   "last24h": 765.1253
   },
   "volumeHype": {
-   "v3": 266465.9,
-   "v4": 141046600
+   "v3": 267656.8,
+   "v4": 141201400
   },
-  "swaps": 2637671,
-  "tvlHypeApprox": 58009.87,
-  "pools": 144786
+  "swaps": 2749963,
+  "tvlHypeApprox": 121171.8,
+  "pools": 150520
  },
  "app_pool_list": {
-  "total": 144786,
-  "open": 68287,
+  "total": 150520,
+  "open": 71588,
   "listed": 700
  },
  "top_pools_24h": [
@@ -33,93 +33,93 @@
    "venue": "Uniswap",
    "v": "V4",
    "fee_tier": 0.6,
-   "fees_usd": 12867.85,
-   "vol_usd": 31210.78
+   "fees_usd": 12178.91,
+   "vol_usd": 43244.26
   },
   {
    "pair": "KNTQ/HYPE",
    "venue": "Uniswap",
    "v": "V4",
    "fee_tier": 0.3,
-   "fees_usd": 10297.1,
-   "vol_usd": 3432368
+   "fees_usd": 8940.461,
+   "vol_usd": 2980154
   },
   {
    "pair": "BOXA/HYPE",
    "venue": "Uniswap",
    "v": "V4",
    "fee_tier": 5,
-   "fees_usd": 5541.681,
-   "vol_usd": 110833.6
+   "fees_usd": 2559.513,
+   "vol_usd": 51190.26
   },
   {
-   "pair": "ALTNERO/HYPE",
+   "pair": "ELYSION/HYPE",
    "venue": "Uniswap",
    "v": "V4",
-   "fee_tier": 1.473199,
-   "fees_usd": 5078.9,
-   "vol_usd": 344753.2
-  },
-  {
-   "pair": "ALTNERO/HYPE",
-   "venue": "Uniswap",
-   "v": "V4",
-   "fee_tier": 20,
-   "fees_usd": 4230.258,
-   "vol_usd": 21151.29
+   "fee_tier": 4,
+   "fees_usd": 2160.09,
+   "vol_usd": 54002.25
   },
   {
    "pair": "KNTQ/HYPE",
    "venue": "Uniswap",
    "v": "V4",
    "fee_tier": 1,
-   "fees_usd": 3094.865,
-   "vol_usd": 309486.5
+   "fees_usd": 2107.054,
+   "vol_usd": 210705.4
   },
   {
-   "pair": "VAERU/HYPE",
-   "venue": "Uniswap",
+   "pair": "e/acc/HYPE",
+   "venue": "ElysPump",
    "v": "V3",
    "fee_tier": 1,
-   "fees_usd": 2980.743,
-   "vol_usd": 298074.3
+   "fees_usd": 1896.939,
+   "vol_usd": 189693.9
   },
   {
-   "pair": "USDC/HYPE",
+   "pair": "HBOOK/KNTQ",
    "venue": "Uniswap",
    "v": "V4",
-   "fee_tier": 0.3,
-   "fees_usd": 2343.674,
-   "vol_usd": 781224.5
+   "fee_tier": 1.258827,
+   "fees_usd": 1719.299,
+   "vol_usd": 43244.26
+  },
+  {
+   "pair": "POCKET/HYPE",
+   "venue": "Uniswap",
+   "v": "V4",
+   "fee_tier": 4,
+   "fees_usd": 1282.1,
+   "vol_usd": 32052.49
   }
  ],
  "v4_pm_next_token_id": {
-  "Uniswap": 9284,
-  "ElysPump": 869
+  "Uniswap": 10399,
+  "ElysPump": 870
  },
  "aether_nfts": {
   "ShapeManager": {
-   "minted": 67,
+   "minted": 68,
    "open": 19,
    "first": "2026-11-05T14:00:28.000Z"
   },
   "ShapeManagerV4": {
-   "minted": 476,
-   "open": 119,
+   "minted": 531,
+   "open": 131,
    "first": "2026-11-05T12:14:57.000Z"
   }
  },
  "treasury": {
   "hype_in_by_source": {
-   "V3 positions": 2.9212401661761573,
-   "Swaps": 1.6134436899999984,
-   "V4 positions": 3.1285969426783558,
+   "V3 positions": 2.921792263028545,
+   "Swaps": 1.6141961899999984,
+   "V4 positions": 3.2159007069964427,
    "Token conversions": 4.433645447510196
   },
   "hype_in_last24h": {
-   "Swaps": 0.6033075699999998,
-   "V4 positions": 2.136133308620968,
-   "V3 positions": 0.07853638773831731,
+   "V4 positions": 1.6168751993792605,
+   "Swaps": 0.5267739574999998,
+   "V3 positions": 0.07905818271419411,
    "Token conversions": 4.433645447510196
   },
   "hype_in_by_day": {
@@ -143,18 +143,53 @@
     "Token conversions": 4.433645447510196
    },
    "2026-11-11": {
-    "V4 positions": 1.3965545816283442,
-    "V3 positions": 0.041417784765955444,
-    "Swaps": 0.0725464575
+    "V4 positions": 1.4838583459464325,
+    "V3 positions": 0.04196988161834318,
+    "Swaps": 0.0732989575
    }
   },
-  "implied_gross_position_fees_hype": 120.99674217709025,
-  "implied_swap_volume_hype": 645.3774759999993,
-  "to_staking_whype": 8.268064112745174,
-  "buyback_reserve_whype": 3.834418665234979,
+  "token_fees_hype_by_source": {
+   "V3 positions": 2.3001355805905943,
+   "V4 positions": 7.078775746944315
+  },
+  "token_fees_hype_last24h": 2.9206937369427206,
+  "token_fees_hype_by_token": {
+   "KNTQ": 5.874839239823802,
+   "MONTRA": 2.710638703337366,
+   "USDC": 0.3081597251999401,
+   "BOXA": 0.21512498552441878,
+   "AETHER": 0.2028966039325597,
+   "PURRK": 0.014148638418670548,
+   "wNVDAx": 0.011810450930452073,
+   "BLOB": 0.011298696059371664,
+   "KLEOS": 0.009572428155139296,
+   "HELIOS": 0.005167831239832202,
+   "HYPEPE": 0.005020486190499607,
+   "AGORA": 0.0037389583744302447,
+   "VOLTA": 0.0022181973459186577,
+   "TESTICLES": 0.0013703940810574707,
+   "e/acc": 0.001076514278953674,
+   "QUOTED": 0.0007327927071988274,
+   "HYPEJAK": 0.00034596534442594317,
+   "CHAMELEON": 0.00018610764967801223,
+   "NECTAR": 0.0001775329217825335,
+   "VAERU": 0.0001542023377549702,
+   "DAYMON": 0.0001199982694691897,
+   "ELYSION": 4.21102436308901e-05,
+   "VOID": 2.9398213890697538e-05,
+   "EACCAT": 1.651343893133174e-05,
+   "A/ACC": 1.423422523037127e-05,
+   "SHADE": 1.0268537205120652e-05,
+   "POCKET": 3.507533048211561e-07
+  },
+  "unpriced_fee_tokens": [],
+  "implied_gross_position_fees_hype": 310.3320859511979,
+  "implied_swap_volume_hype": 645.6784759999994,
+  "to_staking_whype": 8.312531422522689,
+  "buyback_reserve_whype": 3.8806191286170497,
   "total_burned": 0,
-  "native_held": 0.000326258384553641,
-  "non_hype_tokens_received": 45,
+  "native_held": 0.001968751235552688,
+  "non_hype_tokens_received": 51,
   "first_inflow": "2026-11-07T21:48:37.000Z"
  }
 }

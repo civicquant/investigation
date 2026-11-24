@@ -1,0 +1,31 @@
+wallet,book_bought,book_usdg,book_listed,dex_bought,dex_sold,activated,activations,activated_pct_of_bought,round_trip_credit,modal_amount_share,gap_cv,signals
+0xb50d048106ef8d91053ece4fa905f51ed45eb4eb,55443.74,32622.88,0.0,264.32,56199.09,0.0,0,0.0,55429.89,,,"buys on book, sells on DEX within 24h; buys, never activates"
+0x2cb9cb09bbd7407bac791bd38d7973d75e43a3fe,51676.46,40132.84,0.0,0.0,51676.46,0.0,0,0.0,51676.46,,,"buys on book, sells on DEX within 24h; buys, never activates"
+0xaf0c6c61d752db41ea9b4189fdbcce7b68a1c71e,46260.46,36459.94,0.0,0.0,46260.46,0.0,0,0.0,46260.46,,,"buys on book, sells on DEX within 24h; buys, never activates"
+0x37593f04bd202cabb43d070098d766fd5863ffcb,43872.71,23236.69,0.0,0.0,43872.71,0.0,0,0.0,43872.71,,,"buys on book, sells on DEX within 24h; buys, never activates"
+0xc1cf0e8e7208d86eb64fe2421c72e699beaa2d41,43391.29,25401.01,0.0,0.0,43391.29,0.0,0,0.0,43391.29,,,"buys on book, sells on DEX within 24h; buys, never activates"
+0x734ffc7c1fa62a0c12050ca96cf79aeec7e16acc,34050.71,25129.3,0.0,0.0,34050.71,0.0,0,0.0,34050.71,,,"buys on book, sells on DEX within 24h; buys, never activates"
+0xee59986443da8fdb1e89f0ca82fae4702a9545a6,0.0,0.0,214821.9,60274.54,0.0,0.0,0,0.0,0.0,,,"buys, never activates"
+0xc0079d25520ab231124f4980cfb5225f81c25105,0.0,0.0,0.0,20919.17,24873.51,0.0,0,0.0,0.0,,,"buys, never activates"
+0xabe0cdd036456fcc1b64d1ddb7aa3bdf7d5b98b1,0.0,0.0,1335.45,16158.44,25780.14,457.49,3,2.8,0.0,,,
+0xfe4e11aca92f73b421daab1e473308c104d4c45a,10.0,22451.02,5.0,0.0,0.0,41534.49,480,415344.9,0.0,0.35,1.86,buys and lists on book
+0xc72d57b880a988d120141f09328f7daef527a8b0,0.0,0.0,70626.5,40836.1,0.0,0.0,0,0.0,0.0,,,"buys, never activates"
+0x3d12b28d4e93e1540193add7e4c1506f36bf30dd,0.0,0.0,55517.93,34733.95,0.0,0.0,0,0.0,0.0,,,"buys, never activates"
+0x942b41d990133d8d9989bf3bb2f89f9aa1d127fd,0.0,0.0,0.0,21422.71,12327.1,0.0,0,0.0,0.0,,,"buys, never activates"
+0x7eb9812c2cadbe0b156e3af7fb3f5223cee7a3ab,25077.95,13286.2,0.0,0.0,250.1,7181.77,617,28.6,42.54,0.55,5.34,"buys on book, sells on DEX within 24h; same-size activations"
+0xdb447156575ff746df339596dcc72347e77e7176,0.0,0.0,142602.36,30984.09,0.0,0.0,0,0.0,0.0,,,"buys, never activates"
+0x865c529f7053adc50ac9d3efc54d71db7b28907c,11077.12,5323.91,7979.02,6158.34,6925.65,1013.0,22,5.9,6925.65,0.09,2.59,"buys and lists on book; buys on book, sells on DEX within 24h"
+0x42f702333bc789868f67d00ece1a1ea9c3492ff6,0.0,0.0,25906.31,22629.88,114.07,0.0,0,0.0,0.0,,,"buys, never activates"
+0x1944d7a35fde8a866357048e4082d2b06884f5ae,0.0,0.0,142902.69,19302.15,1894.6,0.0,0,0.0,0.0,,,"buys, never activates"
+0xe6b9ac396e0f1a885da06b9a6c21dc7c499b51de,0.0,0.0,20044.25,19904.12,0.0,0.0,0,0.0,0.0,,,"buys, never activates"
+0x76b3d4a635240ee796c9b90848da08e91cdb5c1f,0.0,0.0,31440.68,18236.19,305.72,0.0,0,0.0,0.0,,,"buys, never activates"
+0x6c5c8a508a7e8d6d95de3b6c84cb3948ba068a86,0.0,0.0,0.0,7053.07,10519.75,116.92,3,1.7,0.0,,,
+0xc2e2063b468fe3e63316c85d2af36adf9b4d5c80,0.0,0.0,0.0,8326.45,8326.45,0.0,0,0.0,0.0,,,"buys, never activates"
+0x5dadd7e6edbcf1c2ee2b5d7cc7088eb55fc45382,0.0,0.0,35775.05,16095.79,0.0,0.0,0,0.0,0.0,,,"buys, never activates"
+0x7c9457a775015eee6e098cb1a4ba6cf9b0fdf3c0,0.0,0.0,7341.54,7459.88,7429.36,5.98,7,0.1,0.0,,,
+0xb4864f7f85eb2fdbd58b4293a2b9bd684fb13336,6278.18,3589.39,0.0,868.3,7146.39,0.0,0,0.0,6278.18,,,"buys on book, sells on DEX within 24h; buys, never activates"
+0x4cb72456e82aedd8b1ef0f08d03cc6bff96c6291,0.0,0.0,28306.77,13764.37,0.0,20.0,1,0.1,0.0,,,
+0x5512144047c2d55297c8470b93e8da87864617cd,0.0,0.0,0.0,4977.43,8726.45,0.0,0,0.0,0.0,,,"buys, never activates"
+0x49719d256a5ea16bfa579ea16e95bea9fa41a452,0.0,0.0,0.0,6449.44,6295.44,0.0,0,0.0,0.0,,,"buys, never activates"
+0x21a20649f61eb5972e1115160ed36b7467dd236c,0.0,0.0,0.0,6340.0,6340.0,0.0,0,0.0,0.0,,,"buys, never activates"
+0x7b7736a2c07c4332ffad45a039d2117ae15e3f66,0.0,0.0,16275.65,12635.3,35.28,0.0,0,0.0,0.0,,,"buys, never activates"

@@ -1,0 +1,291 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .pz { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .pz-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .pz-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; max-width: 70ch; margin: var(--cds-gap-sm) 0 0; }
+  .pz-lede b { font-variant-numeric: tabular-nums; }
+  .pz-snap, .pz-cap { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; max-width: 80ch; line-height: 1.45; }
+  .pz-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .pz-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .pz-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  .pz-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.9rem; font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; }
+  .pz-u { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pz-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .pz-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .pz-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+  .pz-grid2 > * { min-width: 0; }
+  .pz-chart { position: relative; min-height: 220px; }
+  .pz-chart h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .pz-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .pz-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pz-scroll { overflow-x: auto; }
+  .pz-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .pz-table th, .pz-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .pz-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pz-table td.n, .pz-table th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pz-table td.addr { font-family: var(--font-mono, monospace); font-size: var(--cds-font-size-caption); word-break: break-all; }
+  .pz-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .pz-details ul { line-height: 1.5; max-width: 76ch; }
+</style>
+
+<div class="pz">
+  <header id="top">
+    <h1 class="pz-title">Priors credit pool: how much revenue do the loans make?</h1>
+    <p class="pz-lede">Since <b data-draw="first" data-source="snapshot" data-field="first_loan_utc" data-row="0">—</b>, the Priors pool has written <b data-draw="loans" data-source="snapshot" data-field="loans" data-row="0">—</b> loans with <b data-draw="principal" data-source="snapshot" data-field="principal_lent_usd" data-row="0">—</b> of principal. Those loans carry <b data-draw="fees" data-source="snapshot" data-field="fees_written_usd" data-row="0">—</b> in fees in total, or <b data-draw="perloan" data-source="snapshot" data-field="fee_per_loan_usd" data-row="0">—</b> per loan.</p>
+    <p class="pz-snap">Read from the CreditPoolV2 contract on Robinhood Chain at block <span data-draw="block" data-source="snapshot" data-field="block" data-row="0">—</span>, <span data-draw="gen" data-source="snapshot" data-field="generated_utc" data-row="0">—</span> UTC. Every figure is contract state or a token transfer. Nothing here labels a wallet.</p>
+  </header>
+
+  <section class="pz-tiles" id="tiles">
+    <article class="pz-tile" id="tile-fees30"><span class="pz-k">Fees, loans issued in the last 30 days</span><span class="pz-v" data-draw="t_fees30" data-source="snapshot" data-field="fees_30d_usd" data-row="0">—</span><span class="pz-u">USDG</span></article>
+    <article class="pz-tile" id="tile-loans30"><span class="pz-k">Loans, last 30 days</span><span class="pz-v" data-draw="t_loans30" data-source="snapshot" data-field="loans_30d" data-row="0">—</span><span class="pz-u">new loans</span></article>
+    <article class="pz-tile" id="tile-tvl"><span class="pz-k">Pool assets now</span><span class="pz-v" data-draw="t_tvl" data-source="snapshot" data-field="tvl_usd" data-row="0">—</span><span class="pz-u">USDG idle plus lent out</span></article>
+    <article class="pz-tile" id="tile-apr"><span class="pz-k">Lender yield, last 30 days</span><span class="pz-v" data-draw="t_apr" data-source="snapshot" data-field="lender_apr_30d_pct" data-row="0">—</span><span class="pz-u">% a year: lenders' fee share over current pool assets</span></article>
+    <article class="pz-tile" id="tile-median"><span class="pz-k">Median loan</span><span class="pz-v" data-draw="t_median" data-source="snapshot" data-field="median_principal_usd" data-row="0">—</span><span class="pz-u">USDG principal</span></article>
+    <article class="pz-tile" id="tile-baddebt"><span class="pz-k">Bad debt</span><span class="pz-v" data-draw="t_bad" data-source="snapshot" data-field="bad_debt_usd" data-row="0">—</span><span class="pz-u">USDG; <span data-draw="t_def" data-source="snapshot" data-field="defaulted" data-row="0">—</span> loans defaulted, covered by backers</span></article>
+  </section>
+
+  <section class="pz-sec" id="daily">
+    <h2>Loans and fees per day</h2>
+    <p class="pz-cap">By the day each loan was issued. The fee is fixed when the loan is written: 1% per 30 days of term, plus any backer premium.</p>
+    <div class="pz-grid2">
+      <div class="pz-chart" id="chart-loans" data-source="daily"><h3>Loans issued</h3><div data-draw="c_loans"></div></div>
+      <div class="pz-chart" id="chart-fees" data-source="daily"><h3>Fees on those loans (USDG)</h3><div data-draw="c_fees"></div></div>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="split">
+    <h2>Where the fees go</h2>
+    <p class="pz-cap">Each loan records its fee split. Lenders get 50% of the base fee, the backer 25% plus any premium, and the reserve 25%. The reserve is swept to the RevenueRouter, which splits it between buying $PRIORS (BuyAndBack) and adding USDG liquidity to the $PRIORS pool (PriorsLiquidity).</p>
+    <div class="pz-tiles">
+      <article class="pz-tile" id="tile-lenders"><span class="pz-k">To lenders, all loans</span><span class="pz-v" data-draw="s_len" data-source="split" data-field="to_lenders_usd" data-row="0">—</span><span class="pz-u">USDG</span></article>
+      <article class="pz-tile" id="tile-backers"><span class="pz-k">To backers, all loans</span><span class="pz-v" data-draw="s_back" data-source="split" data-field="to_backers_usd" data-row="0">—</span><span class="pz-u">USDG</span></article>
+      <article class="pz-tile" id="tile-reserve"><span class="pz-k">To the reserve, all loans</span><span class="pz-v" data-draw="s_res" data-source="split" data-field="to_reserve_usd" data-row="0">—</span><span class="pz-u">USDG</span></article>
+      <article class="pz-tile" id="tile-router"><span class="pz-k">Swept to RevenueRouter</span><span class="pz-v" data-draw="s_router" data-source="snapshot" data-field="router_usdg_in" data-row="0">—</span><span class="pz-u">USDG; reserve still holds <span data-draw="s_reserve" data-source="snapshot" data-field="reserve_usd" data-row="0">—</span></span></article>
+      <article class="pz-tile" id="tile-bought"><span class="pz-k">$PRIORS bought by BuyAndBack</span><span class="pz-v" data-draw="s_bought" data-source="snapshot" data-field="priors_bought" data-row="0">—</span><span class="pz-u">for <span data-draw="s_bb" data-source="snapshot" data-field="buyandback_usdg_in" data-row="0">—</span> USDG received</span></article>
+    </div>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="flows" data-row-key="contract,direction,counterparty" id="flows-table">
+        <thead><tr><th data-field="contract">Contract</th><th data-field="direction">Direction</th><th data-field="counterparty">Counterparty</th><th class="n" data-field="usdg">USDG</th><th class="n" data-field="transfers">Transfers</th><th data-field="first">First</th><th data-field="last">Last</th></tr></thead>
+        <tbody data-draw="flow_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="hold">
+    <h2>How long loans stay open before repayment</h2>
+    <p class="pz-cap">Minutes from issue to repayment, for the <span data-draw="h_repaid" data-source="snapshot" data-field="repaid" data-row="0">—</span> repaid loans. The <span data-draw="h_top" data-source="snapshot" data-field="top3_hold_minutes" data-row="0">—</span> minute marks hold <span data-draw="h_pct" data-source="snapshot" data-field="top3_hold_minutes_pct" data-row="0">—</span>% of them. The contract counts a repayment toward an agent's score only if the loan stayed open at least <span data-draw="h_min" data-source="snapshot" data-field="min_score_hold_hours" data-row="0">—</span>; <span data-draw="h_q" data-source="snapshot" data-field="repaid_qualifying_pct" data-row="0">—</span>% did.</p>
+    <div class="pz-chart" id="chart-hold" data-source="hold"><div data-draw="c_hold"></div></div>
+  </section>
+
+  <section class="pz-sec" id="who">
+    <h2>Who borrows</h2>
+    <p class="pz-cap"><span data-draw="w_agents" data-source="snapshot" data-field="agents" data-row="0">—</span> agents and <span data-draw="w_owners" data-source="snapshot" data-field="owners" data-row="0">—</span> owner addresses have borrowed. <span data-draw="w_big" data-source="snapshot" data-field="agents_over_300_loans" data-row="0">—</span> agents with over 300 loans each wrote <span data-draw="w_bigpct" data-source="snapshot" data-field="loans_by_agents_over_300_pct" data-row="0">—</span>% of all loans. The owner is the address that held the agent's identity NFT when it borrowed.</p>
+    <div class="pz-grid2">
+      <div class="pz-scroll">
+        <table class="pz-table" data-source="agents_hist" data-row-key="loans_per_agent" id="agents-table">
+          <thead><tr><th data-field="loans_per_agent">Loans per agent</th><th class="n" data-field="agents">Agents</th><th class="n" data-field="loans">Loans</th><th class="n" data-field="pct_of_loans">% of loans</th></tr></thead>
+          <tbody data-draw="agent_rows"></tbody>
+        </table>
+      </div>
+      <div class="pz-scroll">
+        <table class="pz-table" data-source="owners_hist" data-row-key="agents_per_owner" id="owners-table">
+          <thead><tr><th data-field="agents_per_owner">Agents per owner</th><th class="n" data-field="owners">Owners</th><th class="n" data-field="agents">Agents</th><th class="n" data-field="loans">Loans</th></tr></thead>
+          <tbody data-draw="owner_rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <h3 class="pz-k" id="top-owners-h">Top 25 owner addresses by loans</h3>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="top_owners" data-row-key="owner" id="top-owners-table">
+        <thead><tr><th data-field="owner">Owner address</th><th class="n" data-field="agents">Agents</th><th class="n" data-field="loans">Loans</th><th class="n" data-field="fees_usd">Fees (USDG)</th></tr></thead>
+        <tbody data-draw="top_owner_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="backers">
+    <h2>Who backs the loans</h2>
+    <p class="pz-cap">Each loan names a backer, an agent id that stakes pool shares behind it and takes the backer's fee share. The top two backers stand behind <span data-draw="b_top2" data-source="snapshot" data-field="top2_backers_pct" data-row="0">—</span>% of loans. Names come only from the protocol's own deployments file; other backers are shown by id.</p>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="backers" data-row-key="backer_id" id="backers-table">
+        <thead><tr><th data-field="backer_id">Backer id</th><th data-field="named_as">Named in deployments as</th><th class="n" data-field="loans">Loans</th><th class="n" data-field="pct_of_loans">% of loans</th><th class="n" data-field="agents">Agents</th><th class="n" data-field="principal_usd">Principal (USDG)</th><th class="n" data-field="fees_usd">Fees (USDG)</th><th class="n" data-field="defaults">Defaults</th></tr></thead>
+        <tbody data-draw="backer_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="sizes">
+    <h2>Loan size and term</h2>
+    <div class="pz-scroll">
+      <table class="pz-table" data-source="sizes" data-row-key="kind,bucket" id="sizes-table">
+        <thead><tr><th data-field="kind">Measure</th><th data-field="bucket">Bucket</th><th class="n" data-field="loans">Loans</th></tr></thead>
+        <tbody data-draw="size_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pz-sec" id="pool">
+    <h2>Pool accounting now</h2>
+    <div class="pz-tiles">
+      <article class="pz-tile" id="tile-idle"><span class="pz-k">Idle USDG</span><span class="pz-v" data-draw="p_idle" data-source="snapshot" data-field="idle_usd" data-row="0">—</span></article>
+      <article class="pz-tile" id="tile-out"><span class="pz-k">Lent out now</span><span class="pz-v" data-draw="p_out" data-source="snapshot" data-field="principal_out_usd" data-row="0">—</span><span class="pz-u"><span data-draw="p_active" data-source="snapshot" data-field="active" data-row="0">—</span> open loans</span></article>
+      <article class="pz-tile" id="tile-lcum"><span class="pz-k">Lenders' fees, cumulative</span><span class="pz-v" data-draw="p_lcum" data-source="snapshot" data-field="lender_fees_cum_usd" data-row="0">—</span><span class="pz-u">totalFeesEarned</span></article>
+      <article class="pz-tile" id="tile-unclaimed"><span class="pz-k">Backer fees unclaimed</span><span class="pz-v" data-draw="p_unc" data-source="snapshot" data-field="backer_fees_unclaimed_usd" data-row="0">—</span></article>
+      <article class="pz-tile" id="tile-slashed"><span class="pz-k">Backer stake slashed</span><span class="pz-v" data-draw="p_sl" data-source="snapshot" data-field="slashed_usd" data-row="0">—</span><span class="pz-u">principal covered on defaults</span></article>
+    </div>
+  </section>
+
+  <details class="pz-details" id="method">
+    <summary>Method and limits</summary>
+    <ul>
+      <li>Loans: every loan id from 1 to loanCount() is read with getLoan() on CreditPoolV2 (0x2812…DE21). Repaid and defaulted loans don't change, so a refresh only re-reads open and new ones.</li>
+      <li>Lenders' share of a fee = fee minus premium minus the backer cut minus the reserve cut, all four as stored on the loan.</li>
+      <li>Revenue flows are USDG and $PRIORS transfers to and from RevenueRouter, BuyAndBack and PriorsLiquidity, at the addresses in the repo's deployments/4663.v2.json.</li>
+      <li>Lender yield annualises the lenders' share of repaid loans issued in the last 30 days, over pool assets at the snapshot. Pool assets on earlier dates aren't read, so it's an approximation.</li>
+      <li>The x402 API fee (0.03 USDG a call), $PRIORS creator fees and anything paid off chain aren't counted. Neither are v1 pools, which are paused.</li>
+      <li>Not shown: who funds borrowers' gas, who pays each repayment, and whether any addresses share an operator. Those need labels this page doesn't make.</li>
+    </ul>
+  </details>
+</div>
+<script>
+  const fmt = (v) => {
+    v = +v; const a = Math.abs(v);
+    if (v === 0) return '0';
+    if (a >= 1000 || Number.isInteger(v)) return d3.format(',.0f')(v);
+    if (a >= 1) return d3.format(',.2f')(v);
+    return d3.format('.2~g')(v);
+  };
+  const usd = (v) => '$' + fmt(v);
+  const txt = (v) => String(v);
+  const cell = (name, id, field, f = fmt) => dash.draw(name, (el) => {
+    const s = dash.data(id), r = s.status === 'ok' ? s.data[0] : null;
+    el.textContent = r && r[field] != null && r[field] !== '' ? f(r[field]) : '—';
+  });
+  const int = (v) => d3.format(',')(+v);
+  cell('first', 'snapshot', 'first_loan_utc', txt);
+  cell('loans', 'snapshot', 'loans', int);
+  cell('principal', 'snapshot', 'principal_lent_usd', usd);
+  cell('fees', 'snapshot', 'fees_written_usd', usd);
+  cell('perloan', 'snapshot', 'fee_per_loan_usd', (v) => '$' + d3.format('.4f')(+v));
+  cell('block', 'snapshot', 'block', int);
+  cell('gen', 'snapshot', 'generated_utc', (v) => String(v).replace('T', ' ').slice(0, 16));
+  cell('t_fees30', 'snapshot', 'fees_30d_usd', usd);
+  cell('t_loans30', 'snapshot', 'loans_30d', int);
+  cell('t_tvl', 'snapshot', 'tvl_usd', usd);
+  cell('t_apr', 'snapshot', 'lender_apr_30d_pct', (v) => d3.format('.2f')(+v) + '%');
+  cell('t_median', 'snapshot', 'median_principal_usd', usd);
+  cell('t_bad', 'snapshot', 'bad_debt_usd', usd);
+  cell('t_def', 'snapshot', 'defaulted', int);
+  cell('s_router', 'snapshot', 'router_usdg_in', usd);
+  cell('s_reserve', 'snapshot', 'reserve_usd', usd);
+  cell('s_bought', 'snapshot', 'priors_bought', int);
+  cell('s_bb', 'snapshot', 'buyandback_usdg_in', fmt);
+  cell('h_repaid', 'snapshot', 'repaid', int);
+  cell('h_top', 'snapshot', 'top3_hold_minutes', txt);
+  cell('h_pct', 'snapshot', 'top3_hold_minutes_pct', (v) => d3.format('.1f')(+v));
+  cell('h_min', 'snapshot', 'min_score_hold_hours', (v) => String(v).split(' ')[0]);
+  cell('h_q', 'snapshot', 'repaid_qualifying_pct', (v) => d3.format('.2f')(+v));
+  cell('w_agents', 'snapshot', 'agents', int);
+  cell('w_owners', 'snapshot', 'owners', int);
+  cell('w_big', 'snapshot', 'agents_over_300_loans', int);
+  cell('w_bigpct', 'snapshot', 'loans_by_agents_over_300_pct', (v) => d3.format('.1f')(+v));
+  cell('b_top2', 'snapshot', 'top2_backers_pct', (v) => d3.format('.1f')(+v));
+  cell('p_idle', 'snapshot', 'idle_usd', usd);
+  cell('p_out', 'snapshot', 'principal_out_usd', usd);
+  cell('p_active', 'snapshot', 'active', int);
+  cell('p_lcum', 'snapshot', 'lender_fees_cum_usd', usd);
+  cell('p_unc', 'snapshot', 'backer_fees_unclaimed_usd', usd);
+  cell('p_sl', 'snapshot', 'slashed_usd', usd);
+
+  dash.calc('split', {
+    inputs: ['daily'],
+    title: 'Fee split, all loans',
+    description: 'Sum over all days of each loan\'s stored fee split.',
+    fn: (daily) => [{
+      to_lenders_usd: +d3.sum(daily, (r) => +r.to_lenders_usd).toFixed(2),
+      to_backers_usd: +d3.sum(daily, (r) => +r.to_backers_usd).toFixed(2),
+      to_reserve_usd: +d3.sum(daily, (r) => +r.to_reserve_usd).toFixed(2),
+    }],
+  });
+  cell('s_len', 'split', 'to_lenders_usd', usd);
+  cell('s_back', 'split', 'to_backers_usd', usd);
+  cell('s_res', 'split', 'to_reserve_usd', usd);
+
+  const tipOf = (el) => {
+    let t = el.querySelector('.pz-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'pz-tip'; t.hidden = true; el.appendChild(t); }
+    return t;
+  };
+  // vertical bars over dates
+  const dayBars = (name, field, label, f) => dash.draw(name, (el) => {
+    const s = dash.data('daily');
+    if (s.status !== 'ok' || !s.data.length) { el.textContent = s.status === 'error' ? 'Daily data failed to load.' : '—'; return; }
+    const rows = s.data.map((r) => ({ d: new Date(r.date + 'T00:00:00Z'), v: +r[field], date: r.date }));
+    const W = el.clientWidth || 320, H = 200, m = { t: 8, r: 8, b: 22, l: 44 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.date)).range([m.l, W - m.r]).padding(0.15);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v) || 1]).nice().range([H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label + ' per day');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('x2', W - m.l - m.r).style('stroke', 'var(--cds-chart-grid)'));
+    const dom = x.domain(), gap = Math.ceil(60 / (x.step() || 1)), ticks = [];
+    dom.forEach((d, i) => { if ((i === 0 || d.slice(8) === '01') && dom.length - 1 - i >= gap && (!ticks.length || i - dom.indexOf(ticks[ticks.length - 1]) >= gap)) ticks.push(d); });
+    ticks.push(dom[dom.length - 1]);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat((d) => d3.utcFormat('%b %-d')(new Date(d + 'T00:00:00Z'))))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').remove())
+      .call((g) => g.selectAll('text').attr('x', (d, i, n) => i === 0 ? -x.bandwidth() / 2 : i === n.length - 1 ? x.bandwidth() / 2 : 0)
+        .attr('text-anchor', (d, i, n) => i === 0 ? 'start' : i === n.length - 1 ? 'end' : 'middle'));
+    const tip = document.createElement('div'); tip.className = 'pz-tip'; tip.hidden = true; el.appendChild(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.date)).attr('width', x.bandwidth()).attr('y', (r) => y(r.v)).attr('height', (r) => y(0) - y(r.v))
+      .style('fill', dash.colors[0])
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.hidden = false; tip.textContent = `${d3.utcFormat('%b %-d')(r.d)}: ${f(r.v)}`;
+        const bx = x(r.date) + x.bandwidth() / 2; tip.style.left = Math.min(Math.max(0, bx - 50), W - 120) + 'px'; tip.style.top = Math.max(0, y(r.v) - 30) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+  dayBars('c_loans', 'loans', 'Loans issued', int);
+  dayBars('c_fees', 'fees_usd', 'Fees in USDG', (v) => '$' + d3.format(',.2f')(v));
+
+  // horizontal bars: minutes held
+  dash.draw('c_hold', (el) => {
+    const s = dash.data('hold');
+    if (s.status !== 'ok' || !s.data.length) { el.textContent = s.status === 'error' ? 'Hold-time data failed to load.' : '—'; return; }
+    const rows = s.data.map((r) => ({ k: /^\d+$/.test(r.minutes_held) ? r.minutes_held + ' min' : r.minutes_held, v: +r.loans, p: +r.pct_of_repaid }));
+    const W = el.clientWidth || 320, bh = 22, m = { t: 4, r: 8, b: 4, l: 130 };
+    const H = m.t + m.b + rows.length * bh;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.v)]).range([m.l, W - m.r - 90]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.k)).range([m.t, H - m.b]).padding(0.2);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Repaid loans by exact minutes held, top ten durations');
+    const g = svg.append('g').selectAll('g').data(rows).join('g');
+    g.append('text').attr('x', m.l - 8).attr('y', (r) => y(r.k) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.k);
+    g.append('rect').attr('x', m.l).attr('y', (r) => y(r.k)).attr('height', y.bandwidth()).attr('width', (r) => x(r.v) - m.l)
+      .style('fill', (r) => r.k.startsWith('all') ? 'var(--cds-chart-muted)' : dash.colors[0]);
+    g.append('text').attr('x', (r) => x(r.v) + 6).attr('y', (r) => y(r.k) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => `${d3.format(',')(r.v)} · ${d3.format('.1f')(r.p)}%`);
+  });
+
+  const rows = (name, id, cols) => dash.draw(name, (tb) => {
+    const s = dash.data(id);
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      for (const [f, cls] of cols) {
+        const td = tr.insertCell();
+        if (cls) td.className = cls;
+        const v = r[f];
+        td.textContent = v == null || v === '' ? '—' : cls === 'n' ? fmt(v) : String(v);
+      }
+    }
+  });
+  rows('flow_rows', 'flows', [['contract'], ['direction'], ['counterparty'], ['usdg', 'n'], ['transfers', 'n'], ['first'], ['last']]);
+  rows('agent_rows', 'agents_hist', [['loans_per_agent'], ['agents', 'n'], ['loans', 'n'], ['pct_of_loans', 'n']]);
+  rows('owner_rows', 'owners_hist', [['agents_per_owner'], ['owners', 'n'], ['agents', 'n'], ['loans', 'n']]);
+  rows('top_owner_rows', 'top_owners', [['owner', 'addr'], ['agents', 'n'], ['loans', 'n'], ['fees_usd', 'n']]);
+  rows('backer_rows', 'backers', [['backer_id'], ['named_as'], ['loans', 'n'], ['pct_of_loans', 'n'], ['agents', 'n'], ['principal_usd', 'n'], ['fees_usd', 'n'], ['defaults', 'n']]);
+  rows('size_rows', 'sizes', [['kind'], ['bucket'], ['loans', 'n']]);
+</script>

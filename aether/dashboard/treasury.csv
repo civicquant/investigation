@@ -1,9 +1,11 @@
 item,hype,kind
-From V3 positions (5% fee),2.9212,in
-From V4 positions (5% fee),3.1286,in
-From swaps (0.25% fee),1.6134,in
-Total HYPE fees received,7.6633,total
+From V3 positions (5% fee),2.9218,in
+From V4 positions (5% fee),3.2159,in
+From swaps (0.25% fee),1.6142,in
+Total HYPE fees received,7.7519,total
+Fees paid in other tokens (HYPE value today),9.3789,in
+"All fees received, in HYPE",17.1308,total
 From selling non-HYPE fee tokens,4.4336,in
-Sent to stakers,8.2681,out
-Buyback reserve (unspent),3.8344,held
+Sent to stakers,8.3125,out
+Buyback reserve (unspent),3.8806,held
 AETHER burned,0,out

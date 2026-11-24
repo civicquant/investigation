@@ -1,0 +1,17 @@
+check,ok,detail
+price HYPE,True,
+price KNTQ,True,
+bridge fee recipients,True,
+gateway pools,True,
+gateway health,False,"scan: You've reached your monthly quota of Request Units (RUs). To continue using our services, either upgrade for more RUs and features, or enable Pay-as-you-go to continue beyond your quota. Visit ["
+relayer transfers,True,
+buyback wallet published,True,
+buyback wallet,False,Not published yet (about.html still has no address)
+wallet Relay fee recipient (relayer),True,
+wallet 0xbow Entrypoint (deposit vetting fee),True,
+wallet Privacy pool HYPE,True,
+wallet Privacy pool USDC,True,
+wallet Tesera ops wallet,True,
+wallet Gas funder (likely Tesera deployer),True,
+wallet Bridge fee split A (likely Enso),True,
+wallet Bridge fee split B (likely oxley),True,

@@ -1,0 +1,274 @@
+{
+ "generated": "2026-11-17T22:45:39+00:00",
+ "prices_usd": {
+  "HYPE": 69.020426,
+  "KNTQ": 0.225148005,
+  "USDC": 1.0
+ },
+ "swap_quote_fees": {
+  "oxley_fee": "none"
+ },
+ "bridge": {
+  "fee_pct": [
+   0.25
+  ],
+  "recipients": [
+   "0x69afa05352b3797b8d08ce3b5edf27eb0585d560",
+   "0x8255e73a05ceb0db043ec6b54a371f8e22b75fc2"
+  ]
+ },
+ "pools": {
+  "entrypoint": "0x19b7f5f5e70DCcf3DdD5846d6307c3aE7d256DF0",
+  "cursor": 7612251,
+  "synced": true,
+  "health": {
+   "last_scan_at": "2026-11-17T19:41:23.490Z",
+   "last_error": "scan: You've reached your monthly quota of Request Units (RUs). To continue using our services, either upgrade for more RUs and features, or enable Pay-as-you-go to continue beyond your quota. Visit [url] f",
+   "last_error_at": "2026-11-17T22:45:48.195Z"
+  },
+  "asp": {
+   "root": null,
+   "updated_at": null,
+   "approved": 0,
+   "pending": 0,
+   "delay_seconds": 3600,
+   "posting": true,
+   "screening": "OFAC list (123 addresses)"
+  },
+  "relayer": {
+   "address": "0x7c165C623979975FAf5638EeebAB96Eee2d7ea00",
+   "fee_bps": 100
+  },
+  "pools": [
+   {
+    "scope": "11474297366606419269154811253480479359528458618118150357648968362794203588538",
+    "pool": "0x3b0Ba064F6C1f9A94495fd2F33F4C28D398df703",
+    "asset": "HYPE",
+    "symbol": "HYPE",
+    "decimals": 18,
+    "min_deposit": "100000000000000000",
+    "vetting_bps": 50,
+    "max_relay_bps": 100,
+    "deposits": 0,
+    "approved": 0,
+    "spends": 0
+   },
+   {
+    "scope": "10349467406246971195510683725852901097917343393729389248684157956125932462925",
+    "pool": "0x4Da1A871Be655b74656574a17C99b9cdd4A92E5a",
+    "asset": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+    "symbol": "USDC",
+    "decimals": 6,
+    "min_deposit": "1000000",
+    "vetting_bps": 50,
+    "max_relay_bps": 100,
+    "deposits": 0,
+    "approved": 0,
+    "spends": 0
+   }
+  ]
+ },
+ "relay_fees_usd": 0,
+ "buyback_wallet": null,
+ "kntq_bought": 0,
+ "snapshot": {
+  "generated_utc": "2026-11-17T22:45:39+00:00",
+  "block": 7645423,
+  "hype_usd": 69.020426,
+  "kntq_usd": 0.225148005,
+  "buyback_wallet": "not published",
+  "eligible_fees_usd": 0,
+  "owed_to_buyback_usd": 0.0,
+  "kntq_bought": 0,
+  "weeks_since_start": 2,
+  "alerts": 2
+ },
+ "weekly": [
+  {
+   "week_start": "2026-11-09",
+   "relay_fees_usd": 0.0,
+   "owed_to_buyback_usd": 0.0,
+   "kntq_bought": 0.0,
+   "kntq_bought_usd": 0.0
+  },
+  {
+   "week_start": "2026-11-16",
+   "relay_fees_usd": 0.0,
+   "owed_to_buyback_usd": 0.0,
+   "kntq_bought": 0.0,
+   "kntq_bought_usd": 0.0
+  }
+ ],
+ "wallets": [
+  {
+   "role": "Relay fee recipient (relayer)",
+   "chain": "elysium",
+   "address": "0x7c165C623979975FAf5638EeebAB96Eee2d7ea00",
+   "status": "confirmed",
+   "evidence": "Gateway /elysium/private/pools names it the relayer; private.js sets it as feeRecipient on relayed withdrawals",
+   "native": 0.08,
+   "usdc": 0.0,
+   "last_inflow_utc": "2026-11-09T14:08:11.000Z",
+   "nonce": 0
+  },
+  {
+   "role": "0xbow Entrypoint (deposit vetting fee)",
+   "chain": "elysium",
+   "address": "0x19b7f5f5e70DCcf3DdD5846d6307c3aE7d256DF0",
+   "status": "confirmed",
+   "evidence": "Gateway names it; proxy whose OWNER_ROLE is the Tesera ops wallet. Vetting fee is not on the buybacks page's fee list",
+   "native": 0.0,
+   "usdc": 0.0,
+   "last_inflow_utc": "",
+   "nonce": 1
+  },
+  {
+   "role": "Privacy pool HYPE",
+   "chain": "elysium",
+   "address": "0x3b0Ba064F6C1f9A94495fd2F33F4C28D398df703",
+   "status": "confirmed",
+   "evidence": "Gateway pools endpoint",
+   "native": 0.0,
+   "usdc": 0.0,
+   "last_inflow_utc": "",
+   "nonce": 1
+  },
+  {
+   "role": "Privacy pool USDC",
+   "chain": "elysium",
+   "address": "0x4Da1A871Be655b74656574a17C99b9cdd4A92E5a",
+   "status": "confirmed",
+   "evidence": "Gateway pools endpoint",
+   "native": 0.0,
+   "usdc": 0.0,
+   "last_inflow_utc": "",
+   "nonce": 1
+  },
+  {
+   "role": "Tesera ops wallet",
+   "chain": "elysium",
+   "address": "0xc5b0bd25a34144da3c35e2f64de809f4fb497327",
+   "status": "confirmed",
+   "evidence": "hasRole(OWNER_ROLE) and hasRole(ASP_POSTMAN) on the Entrypoint return true",
+   "native": 0.07842,
+   "usdc": 0.0,
+   "last_inflow_utc": "2026-11-09T14:07:45.000Z",
+   "nonce": 10
+  },
+  {
+   "role": "Gas funder (likely Tesera deployer)",
+   "chain": "elysium",
+   "address": "0x226f8340fa7f6012ab184e54fe7fe4325bc9711c",
+   "status": "inferred",
+   "evidence": "Sent the first 0.08 HYPE to both the relayer and the ops wallet on 2026-11-09",
+   "native": 0.071581,
+   "usdc": 0.0,
+   "last_inflow_utc": "2026-11-12T12:53:14.000Z",
+   "nonce": 6
+  },
+  {
+   "role": "Bridge fee split A (likely Enso)",
+   "chain": "base",
+   "address": "0x69afa05352b3797b8d08ce3b5edf27eb0585d560",
+   "status": "inferred",
+   "evidence": "Fee transfer in an oxley bridge built by Tesera; 2-of-4 Safe collecting fees through Enso routers since 2025",
+   "native": 1.029315,
+   "usdc": 3057.347845,
+   "last_inflow_utc": "2026-11-17T20:51:04.000Z",
+   "nonce": 1
+  },
+  {
+   "role": "Bridge fee split B (likely oxley)",
+   "chain": "base",
+   "address": "0x8255e73a05ceb0db043ec6b54a371f8e22b75fc2",
+   "status": "inferred",
+   "evidence": "Other fee transfer in the same bridge; first inflow 2026-11-10; owner not confirmed",
+   "native": 0.000307,
+   "usdc": 0.006018,
+   "last_inflow_utc": "2026-11-11T09:35:39.000Z",
+   "nonce": 0
+  }
+ ],
+ "checks": [
+  {
+   "check": "price HYPE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "price KNTQ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "bridge fee recipients",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "gateway pools",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "gateway health",
+   "ok": false,
+   "detail": "scan: You've reached your monthly quota of Request Units (RUs). To continue using our services, either upgrade for more RUs and features, or enable Pay-as-you-go to continue beyond your quota. Visit ["
+  },
+  {
+   "check": "relayer transfers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "buyback wallet published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "buyback wallet",
+   "ok": false,
+   "detail": "Not published yet (about.html still has no address)"
+  },
+  {
+   "check": "wallet Relay fee recipient (relayer)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "wallet 0xbow Entrypoint (deposit vetting fee)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "wallet Privacy pool HYPE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "wallet Privacy pool USDC",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "wallet Tesera ops wallet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "wallet Gas funder (likely Tesera deployer)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "wallet Bridge fee split A (likely Enso)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "wallet Bridge fee split B (likely oxley)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
