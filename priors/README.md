@@ -11,6 +11,7 @@ https://claude.ai/artifact/5GJeW5UxhMHnrHnNUi4rq7 (claude.ai Data dashboard; pag
 
 **Refresh** (ask Claude to "refresh the Priors dashboard"):
 1. `python -m priors.refresh` (run from the parent folder). It reads every loan via `getLoan` through Multicall3. Closed loans are cached in `cache/loans.json`, so only open and new loans are re-read (~30s). The transfer cache is cleared each run. Writes `data.json` and `dashboard/*.csv`.
+   Also `python holders.py priors` → `holders`, `holders_history`, `contracts` CSVs from Blockscout (needs `BLOCKSCOUT_API_KEY`; ~2 calls a run, contract card at most daily). It can run on its own every 30–60 min.
 2. Upload each CSV to the artifact as an asset, then `update` `datasets/<name>` with the new `source.url` and `updated.at`. Dataset ids match the CSV names.
 
 ## Why not event logs

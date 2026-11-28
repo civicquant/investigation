@@ -7,3 +7,4 @@ P = Project("vex", "ROBINHOOD_RPC_URL", {
     "Treasury": "0xe341f3da256C38356bce4Afd456d7fa36E356E94",
     "VEX": "0x8Ff92566f2e81BDd68EDfAa8cde73942A723796b",
 })
+TOKENS = ["VEX"]

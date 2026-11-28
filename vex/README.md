@@ -8,6 +8,7 @@ Docs (projectvex.ai/docs/inference, read 2026-11-11): billing happens off-chain 
 Scripts (run from the parent folder; `.env` needs `ROBINHOOD_RPC_URL` = Alchemy `robinhood-mainnet`):
 - `python probe.py vex`, `python trace.py vex Deposits|Treasury|<addr>`
 - `python -m vex.build_csv` → `dashboard/*.csv`: files behind the dashboard https://claude.ai/artifact/7ZMDTLNGzkNPZZKFcHNoHn (page: `dashboard/index.html`)
+- `python holders.py vex` → `dashboard/{holders,holders_history,contracts}.csv` from Blockscout (needs `BLOCKSCOUT_API_KEY`; ~2 calls a run, contract card at most daily). Upload and update `datasets/<name>` as for the other CSVs. Safe to run every 30–60 min.
 - `python -m vex.analysis` → `data.json`: per-depositor ledger (user = the wallet that signed the tx), outflow categories, burns, treasury sources, implied spend. Prices: DexScreener (VEX), CoinGecko (ETH, VIRTUAL). Only VEX/USDG/VIRTUAL/WETH/ETH are valued; airdropped spam tokens are ignored.
 
 ## Findings (2026-11-11, block ~111.94M, VEX $0.000646)

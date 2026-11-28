@@ -1,7 +1,7 @@
 """Which known functions each project contract exposes, and what the no-arg views return. Usage: python probe.py <project>"""
 import sys
 
-from common.chain import load, sel
+from common.chain import load, sel, sig_names
 
 CANDIDATES = """owner() pendingOwner() treasury() feeRecipient() feeBps() fee() protocolFee() performanceFee()
 protocolFeeBps() swapFeeBps() paused() depositsPaused() weth() WETH() whype() WHYPE() wrappedNative()
@@ -24,7 +24,10 @@ for name, addr in P.A.items():
     have = P.selectors(addr)
     hits = [c for c in CANDIDATES if sel(c) in have]
     print("  matched:", " ".join(hits))
-    print(f"  unmatched selectors: {len(have) - len(hits)}")
+    rest = sorted(have - {sel(c) for c in hits})
+    print(f"  unmatched selectors: {len(rest)}")
+    for h, names in sig_names(rest).items():
+        print(f"    {h} {' | '.join(names[:3]) or '?'}")
     for c in hits:
         if c.endswith("()"):
             r = P.call(addr, c)

@@ -21,7 +21,9 @@ P = Project("priors", "ROBINHOOD_RPC_URL", {
     "StockVault": "0xbEcd07EC689988e16b870C121756C4c2C8cb02B6",
     "AutoRepay": "0x72B510AF4e66e5960aB9b975e0BdCf80239e83A0",
 })
-MULTICALL3 = "0xcA11bde05977b3631167028862bE2a173976CA11"
+TOKENS = ["PRIORS"]
+EXTERNAL = {"USDG"}  # not Priors' contract: left off the trust card
+MULTICALL3 ="0xcA11bde05977b3631167028862bE2a173976CA11"
 # Backer (sponsor) agent ids that the deployments file names as protocol contracts. Any other id is shown as "not named".
 NAMED_BACKERS = {6228: "TreasurySponsorV4", 8793: "TreasurySponsorV5", 6234: "SeatVaultV3", 6229: "SeatVaultV2",
                  6466: "SeatVaultV4", 8762: "SeatVaultV5", 8641: "SeatVaultV5 (replaced)", 6424: "StockVault"}

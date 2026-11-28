@@ -11,6 +11,7 @@ https://claude.ai/artifact/GCFoAxg4VomoamGAfJRriE (claude.ai Data dashboard; pag
 
 **Refresh** (ask Claude to "refresh the Orbio dashboard"):
 1. `python -m orbio.refresh` (run from the parent folder). Transfers are re-pulled from the last cached block. Receipts (`cache/receipts.json`) and agents are cached, so only new ones are read. The first run took about 35 minutes because free Alchemy rate-limits receipt batches. Writes `data.json` and `dashboard/*.csv`.
+   Also `python holders.py orbio` → `holders`, `holders_history`, `contracts` CSVs from Blockscout (needs `BLOCKSCOUT_API_KEY`; ~4 calls a run, contract card at most daily). It can run on its own every 30–60 min.
 2. Upload each CSV to the artifact as an asset, then `update` `datasets/<name>` with the new `source.url` and `updated.at`. Dataset ids match the CSV names.
 
 ## How wallets and activity are read

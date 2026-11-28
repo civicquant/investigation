@@ -29,6 +29,22 @@
   .pz-details ul { line-height: 1.5; max-width: 76ch; }
 </style>
 <style>
+  .hx-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .hx-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .hx-cap { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; max-width: 80ch; line-height: 1.45; }
+  .hx-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .hx-chart { position: relative; min-height: 220px; }
+  .hx-chart h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .hx-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .hx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hx-scroll { overflow-x: auto; }
+  .hx-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .hx-table th, .hx-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .hx-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .hx-table td.n, .hx-table th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hx-table td.addr { font-family: var(--font-mono, monospace); font-size: var(--cds-font-size-caption); word-break: break-all; }
+</style>
+<style>
   .pz-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
   .pz-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--sw); }
   .pz-flag { color: var(--color-warn); }
@@ -163,6 +179,37 @@
     </div>
   </section>
 
+
+  <section class="hx-sec" id="holders">
+    <h2>Who holds the token</h2>
+    <p class="hx-cap">From Blockscout's holder list. "Top 10 wallets" leaves out contracts (pools, lockers, vaults, bridges) and burn addresses, so it shows how much plain addresses control. Holder counts are taken at each refresh, so the chart starts at the first one.</p>
+    <div class="hx-scroll">
+      <table class="hx-table" data-source="hx_now" data-row-key="token" id="holders-now-table">
+        <thead><tr><th data-field="token">Token</th><th class="n" data-field="holders">Holders</th><th class="n" data-field="top10_pct">Top 10 addresses, % of supply</th><th class="n" data-field="top10_wallets_pct">Top 10 wallets, % of supply</th><th class="n" data-field="contracts_in_top50_pct">Contracts in top 50, %</th><th class="n" data-field="burned_pct">Burned, %</th><th data-field="time">Read at (UTC)</th></tr></thead>
+        <tbody data-draw="hx_now_rows"></tbody>
+      </table>
+    </div>
+    <div class="hx-chart" id="chart-holders" data-source="holders_history"><h3>Holder count over time</h3><div data-draw="hx_hist"></div></div>
+    <h3 class="hx-k" id="top-holders-h">Top 20 holders</h3>
+    <p class="hx-cap">Names are the contract names Blockscout shows, or this project's own address names. An unnamed wallet is unlabelled, not unknown to the team.</p>
+    <div class="hx-scroll">
+      <table class="hx-table" data-source="hx_top" data-row-key="token,rank" id="top-holders-table">
+        <thead><tr><th data-field="token">Token</th><th class="n" data-field="rank">Rank</th><th data-field="address">Address</th><th data-field="label">Name</th><th data-field="type">Type</th><th class="n" data-field="pct_supply">% of supply</th></tr></thead>
+        <tbody data-draw="hx_top_rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hx-sec" id="controls">
+    <h2>What the contracts let their owners do</h2>
+    <p class="hx-cap">Read daily from each contract's verified code on Blockscout. Admin functions are write functions whose names suggest special powers (set, mint, pause, blacklist, upgrade, withdraw and similar). A name doesn't prove who can call it: some are limited to an owner or role, a timelock, or always revert. An unverified contract can't be read this way.</p>
+    <div class="hx-scroll">
+      <table class="hx-table" data-source="contracts" data-row-key="name" id="contracts-table">
+        <thead><tr><th data-field="name">Contract</th><th data-field="type">Type</th><th data-field="verified">Verified</th><th data-field="proxy">Proxy</th><th data-field="has_upgrade_fn">Upgrade function</th><th data-field="owner">Owner</th><th data-field="admin_functions">Admin functions</th><th data-field="deployer">Deployer</th></tr></thead>
+        <tbody data-draw="hx_contract_rows"></tbody>
+      </table>
+    </div>
+  </section>
   <details class="pz-details" id="method">
     <summary>Method and limits</summary>
     <ul>
@@ -288,4 +335,70 @@
   rows('bot_rows', 'bots', [['wallet', 'addr'], ['activations', 'n'], ['activated', 'n'], ['modal_amount_share', 'n'], ['gap_cv', 'n'], ['signals']]);
   rows('top_rows', 'wallets', [['wallet', 'addr'], ['book_bought', 'n'], ['book_listed', 'n'], ['dex_bought', 'n'], ['dex_sold', 'n'], ['activated', 'n'], ['round_trip_credit', 'n'], ['signals']]);
   rows('cp_rows', 'counterparties', [['address', 'addr'], ['label'], ['credit_moved', 'n'], ['transfers', 'n']]);
+</script>
+<script>
+  dash.calc('hx_now', {
+    inputs: ['holders_history'],
+    title: 'Holders now, per token',
+    description: 'The latest refresh row for each token.',
+    fn: (history) => [...d3.group(history, (r) => r.token).values()].map((rs) => rs[rs.length - 1]),
+  });
+  dash.calc('hx_top', {
+    inputs: ['holders'],
+    title: 'Top 20 holders, per token',
+    description: 'Holders ranked 1 to 20 for each token.',
+    fn: (holders) => holders.filter((r) => +r.rank <= 20),
+  });
+  const hxFmt = (v) => { v = +v; return Math.abs(v) >= 1000 ? d3.format(',.0f')(v) : d3.format(',.2~f')(v); };
+  const hxRows = (name, id, cols, what) => dash.draw(name, (tb) => {
+    const s = dash.data(id);
+    tb.replaceChildren();
+    if (s.status === 'error') { tb.insertRow().insertCell().textContent = what + ' failed to load.'; return; }
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = tb.insertRow();
+      for (const [f, cls, fmt] of cols) {
+        const td = tr.insertCell();
+        if (cls) td.className = cls;
+        const v = r[f];
+        td.textContent = v == null || v === '' ? '—' : fmt ? fmt(v) : cls === 'n' ? hxFmt(v) : String(v);
+      }
+    }
+  });
+  const yesNo = (v) => (String(v) === 'True' ? 'Yes' : 'No');
+  hxRows('hx_now_rows', 'hx_now', [['token'], ['holders', 'n'], ['top10_pct', 'n'], ['top10_wallets_pct', 'n'], ['contracts_in_top50_pct', 'n'], ['burned_pct', 'n'], ['time', '', (v) => String(v).replace('T', ' ').slice(0, 16)]], 'Holder data');
+  hxRows('hx_top_rows', 'hx_top', [['token'], ['rank', 'n'], ['address', 'addr'], ['label'], ['type'], ['pct_supply', 'n']], 'Holder list');
+  hxRows('hx_contract_rows', 'contracts', [['name'], ['type'], ['verified', '', yesNo], ['proxy'], ['has_upgrade_fn', '', yesNo], ['owner', 'addr'], ['admin_functions'], ['deployer', 'addr']], 'Contract data');
+
+  dash.draw('hx_hist', (el) => {
+    const s = dash.data('holders_history');
+    if (s.status !== 'ok' || !s.data.length) { el.textContent = s.status === 'error' ? 'Holder history failed to load.' : '—'; return; }
+    const rows = s.data.map((r) => ({ t: new Date(r.time), v: +r.holders, k: r.token }));
+    const series = d3.groups(rows, (r) => r.k);
+    const W = el.clientWidth || 320, H = 200, m = { t: 8, r: 12, b: 22, l: 52 };
+    const ext = d3.extent(rows, (r) => r.t);
+    if (+ext[0] === +ext[1]) ext[1] = new Date(+ext[0] + 3600e3);
+    const x = d3.scaleUtc().domain(ext).range([m.l, W - m.r]);
+    const lo = d3.min(rows, (r) => r.v), hi = d3.max(rows, (r) => r.v);
+    const y = d3.scaleLinear().domain([lo * 0.98, hi * 1.02 || 1]).nice().range([H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Holder count at each refresh, per token');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('x2', W - m.l - m.r).style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').remove());
+    const tip = document.createElement('div'); tip.className = 'hx-tip'; tip.hidden = true; el.appendChild(tip);
+    series.forEach(([k, rs], i) => {
+      const c = dash.colors[i % dash.colors.length];
+      svg.append('path').datum(rs).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2)
+        .attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v)));
+      svg.append('g').selectAll('circle').data(rs).join('circle').attr('cx', (r) => x(r.t)).attr('cy', (r) => y(r.v)).attr('r', 3.5).style('fill', c)
+        .on('pointerenter pointermove', (ev, r) => {
+          tip.hidden = false; tip.textContent = `${r.k} ${d3.utcFormat('%b %-d %H:%M')(r.t)}: ${d3.format(',')(r.v)} holders`;
+          tip.style.left = Math.min(Math.max(0, x(r.t) - 60), W - 190) + 'px'; tip.style.top = Math.max(0, y(r.v) - 34) + 'px';
+        })
+        .on('pointerleave', () => { tip.hidden = true; });
+      if (series.length > 1) svg.append('text').attr('x', x(rs[rs.length - 1].t) - 4).attr('y', y(rs[rs.length - 1].v) - 8).attr('text-anchor', 'end').text(k);
+    });
+  });
 </script>

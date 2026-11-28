@@ -8,6 +8,7 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -37,6 +38,63 @@ def pad(addr):
     return addr[2:].lower().rjust(64, "0")
 
 
+SIG_CACHE = ROOT / "common" / "cache" / "sigs.json"
+
+
+def sig_names(hexes, kind="function"):
+    """Candidate text signatures for 4-byte selectors (kind="function") or 32-byte event topics (kind="event")
+    from 4byte.directory; {hex: [sigs]}. Names only, not proof: collisions exist, so confirm against source/behaviour.
+    Cached in common/cache/sigs.json. ponytail: misses cached as [] forever, delete the file to retry them."""
+    SIG_CACHE.parent.mkdir(exist_ok=True)
+    cache = json.loads(SIG_CACHE.read_text()) if SIG_CACHE.exists() else {}
+    path = "signatures" if kind == "function" else "event-signatures"
+    out = {}
+    for h in hexes:
+        h = "0x" + h.lower().removeprefix("0x")
+        if h not in cache:  # per-hex: the API ignores hex_signature__in
+            req = urllib.request.Request(f"https://www.4byte.directory/api/v1/{path}/?hex_signature={h}",
+                                         headers={"User-Agent": "research-script"})
+            res = json.loads(urllib.request.urlopen(req, timeout=30).read())["results"]
+            cache[h] = [r["text_signature"] for r in sorted(res, key=lambda r: r["id"])]  # oldest first: least likely spam
+            SIG_CACHE.write_text(json.dumps(cache, indent=0))
+        out[h] = cache[h]
+    return out
+
+
+BS = {"calls": 0, "credits_left": None}  # usage this run; free tier = 100K credits/day, ~20 per call, 5 req/s
+
+
+def blockscout(path, chain=4663, **params):
+    """GET Blockscout PRO REST /api/v2/<path> (needs BLOCKSCOUT_API_KEY). Counts calls/credits in BS."""
+    q = urllib.parse.urlencode({**params, "apikey": os.environ["BLOCKSCOUT_API_KEY"]})
+    req = urllib.request.Request(f"https://api.blockscout.com/{chain}/api/v2/{path}?{q}",
+                                 headers={"User-Agent": "research-script"})
+    for wait in (1, 3, 10, None):
+        time.sleep(0.22)  # stay under 5 req/s
+        try:
+            r = urllib.request.urlopen(req, timeout=60)
+            break
+        except urllib.error.HTTPError as e:
+            if wait is None or e.code not in (429, 500, 502, 503):
+                raise
+            time.sleep(wait)
+    BS["calls"] += 1
+    BS["credits_left"] = r.headers.get("x-credits-remaining")
+    return json.loads(r.read())
+
+
+def blockscout_pages(path, max_pages, chain=4663, **params):
+    """Items across up to max_pages pages (50 per page)."""
+    out, nxt = [], {}
+    for _ in range(max_pages):
+        d = blockscout(path, chain, **params, **nxt)
+        out += d.get("items", [])
+        nxt = d.get("next_page_params")
+        if not nxt:
+            break
+    return out
+
+
 def write_csv(path, rows):
     path.parent.mkdir(exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -50,7 +108,7 @@ class Project:
         self.dir = ROOT / name
         self.cache = self.dir / "cache"
         self.cache.mkdir(exist_ok=True)
-        self.url = os.environ[rpc_env]
+        self.url = os.environ.get(rpc_env) or os.environ["ALCHEMY_" + rpc_env]  # .env names them ALCHEMY_<CHAIN>_RPC_URL
         self.w3 = Web3(Web3.HTTPProvider(self.url))
         self.A = {k: Web3.to_checksum_address(v) for k, v in addresses.items()}
         self.names = {v.lower(): k for k, v in self.A.items()}

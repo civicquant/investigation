@@ -1,0 +1,4 @@
+name,address,type,verified,proxy,implementation,has_upgrade_fn,owner,deployer,admin_functions,scam_flag
+Deposits,0xf36aed1c11A3140594609969DC6646c9F8a981C5,wallet,False,,,False,,,,False
+Treasury,0xe341f3da256C38356bce4Afd456d7fa36E356E94,wallet,False,,,False,,,,False
+VEX,0x8Ff92566f2e81BDd68EDfAa8cde73942A723796b,contract,True,eip1167,0x581f7B996E6D3E436c537989157c9CB36421419b,False,0xe220329659d41b2a9f26e83816b424bdacf62567,0x43E4C17b15365596Caae8e7d00E42Bc8E988c2d4,"addBlacklistAddress, addInitialLiquidity, addLiquidityPool, addValidCaller, burnFrom, initialize, removeBlacklistAddress, removeLiquidityPool, removeValidCaller, renounceOwnership, setProjectTaxRates, setProjectTaxRecipient, setSwapThresholdBasisPoints, setTaxAccountingAdapter, transferOwnership, withdrawERC20, withdrawETH",False

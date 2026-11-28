@@ -19,4 +19,6 @@ P = Project("orbio", "ROBINHOOD_RPC_URL", {
     "ExchangeFeeRecipient": "0xbcab7ed9e912f88200c1572428a7bfcc463201dd",  # Exchange.feeRecipient()
 })
 DEX = {"UniV4PoolManager", "UniV3 USDG/CREDIT 1%"}
+TOKENS = ["CREDIT", "ORBIO"]
+EXTERNAL = DEX | {"USDG", "NVDA"}  # not Orbio's contracts: left off the trust card
 MULTICALL3 = "0xcA11bde05977b3631167028862bE2a173976CA11"
