@@ -1,0 +1,95 @@
+ok   orbio mobile light: no console errors
+ok   orbio mobile light: no page-level horizontal overflow
+ok   orbio mobile: primary financial figure inside the first screen
+ok   orbio mobile: nav in two rows or fewer
+ok   orbio mobile: entity names wrap only between words 
+     orbio mobile tables scrolling sideways (visible by default): none
+ok   orbio mobile: minor columns open in the row detail
+ok   orbio mobile dark: no console errors
+ok   orbio mobile dark: no page-level horizontal overflow
+ok   orbio: folded group closed by default
+ok   orbio: folded group opens on click
+ok   orbio: copy puts the full address on the clipboard
+ok   orbio: refused copy shows the full address
+ok   orbio: numeric descending sort
+ok   orbio: detail rows stay with their parent
+ok   orbio: missing values last
+ok   orbio: show all expands
+ok   orbio: detail row opens
+ok   orbio: nav marks the section in view
+ok   orbio: chart tooltip shows values
+ok   orbio: no page errors after interaction
+ok   tesera mobile light: no console errors
+ok   tesera mobile light: no page-level horizontal overflow
+ok   tesera mobile: primary financial figure inside the first screen
+ok   tesera mobile: nav in two rows or fewer
+ok   tesera mobile: entity names wrap only between words 
+     tesera mobile tables scrolling sideways (visible by default): none
+ok   tesera mobile: minor columns open in the row detail
+ok   tesera mobile dark: no console errors
+ok   tesera mobile dark: no page-level horizontal overflow
+ok   tesera: folded group closed by default
+ok   tesera: folded group opens on click
+ok   tesera: copy puts the full address on the clipboard
+ok   tesera: refused copy shows the full address
+ok   tesera: show all expands
+ok   tesera: detail row opens
+ok   tesera: nav marks the section in view
+ok   tesera: no page errors after interaction
+ok   aether mobile light: no console errors
+ok   aether mobile light: no page-level horizontal overflow
+ok   aether mobile: primary financial figure inside the first screen
+ok   aether mobile: nav in two rows or fewer
+ok   aether mobile: entity names wrap only between words 
+     aether mobile tables scrolling sideways (visible by default): none
+ok   aether mobile: minor columns open in the row detail
+ok   aether mobile dark: no console errors
+ok   aether mobile dark: no page-level horizontal overflow
+ok   aether: folded group closed by default
+ok   aether: folded group opens on click
+ok   aether: nav marks the section in view
+ok   aether: chart tooltip shows values
+ok   aether: no page errors after interaction
+ok   priors mobile light: no console errors
+ok   priors mobile light: no page-level horizontal overflow
+ok   priors mobile: primary financial figure inside the first screen
+ok   priors mobile: nav in two rows or fewer
+ok   priors mobile: entity names wrap only between words 
+     priors mobile tables scrolling sideways (visible by default): none
+ok   priors mobile: minor columns open in the row detail
+ok   priors mobile dark: no console errors
+ok   priors mobile dark: no page-level horizontal overflow
+ok   priors: folded group closed by default
+ok   priors: folded group opens on click
+ok   priors: copy puts the full address on the clipboard
+ok   priors: refused copy shows the full address
+ok   priors: numeric descending sort
+ok   priors: detail rows stay with their parent
+ok   priors: missing values last
+ok   priors: show all expands
+ok   priors: detail row opens
+ok   priors: nav marks the section in view
+ok   priors: chart tooltip shows values
+ok   priors: no page errors after interaction
+ok   vex mobile light: no console errors
+ok   vex mobile light: no page-level horizontal overflow
+ok   vex mobile: primary financial figure inside the first screen
+ok   vex mobile: nav in two rows or fewer
+ok   vex mobile: entity names wrap only between words 
+     vex mobile tables scrolling sideways (visible by default): none
+ok   vex mobile: minor columns open in the row detail
+ok   vex mobile dark: no console errors
+ok   vex mobile dark: no page-level horizontal overflow
+ok   vex: folded group closed by default
+ok   vex: folded group opens on click
+ok   vex: copy puts the full address on the clipboard
+ok   vex: refused copy shows the full address
+ok   vex: numeric descending sort
+ok   vex: detail rows stay with their parent
+ok   vex: missing values last
+ok   vex: show all expands
+ok   vex: detail row opens
+ok   vex: nav marks the section in view
+ok   vex: chart tooltip shows values
+ok   vex: no page errors after interaction
+all browser checks passed
